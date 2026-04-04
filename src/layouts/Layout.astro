@@ -18,8 +18,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
+		<link rel="manifest" href="/manifest.json" />
+		<link rel="apple-touch-icon" href="/mora-cleaning-logo.png" />
 		<meta name="theme-color" content="#16a34a" />
+		<meta name="generator" content={Astro.generator} />
 		<meta name="robots" content="index, follow" />
 		{description ? <meta name="description" content={description} /> : null}
 		{keywords ? <meta name="keywords" content={keywords} /> : null}
@@ -27,6 +29,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:title" content={title} />
 		{description ? <meta property="og:description" content={description} /> : null}
 		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content="https://moracleaning.us/mora-cleaning-logo.png" />
+		<meta property="og:image:alt" content="Mora Cleaning Logo" />
+		<meta property="og:locale" content="en_US" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		{description ? <meta name="twitter:description" content={description} /> : null}
+		<meta name="twitter:image" content="https://moracleaning.us/mora-cleaning-logo.png" />
+		<meta name="twitter:image:alt" content="Mora Cleaning Logo" />
 		<link rel="canonical" href={canonicalURL} />
 		<title>{title}</title>
 	</head>

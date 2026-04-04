@@ -1,0 +1,63 @@
+{
+  "name": "Mora Cleaning - Professional Home Cleaning Services in Tennessee",
+  "short_name": "Mora Cleaning",
+  "description": "Professional home cleaning services across Tennessee. Reliable, detailed, and affordable cleaning solutions for your home.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["home", "services", "cleaning"],
+  "icons": [
+    {
+      "src": "/mora-cleaning-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/mora-cleaning-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/antes-despues/room-cleaning.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Professional room cleaning service"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Get Quote",
+      "short_name": "Quote",
+      "description": "Request a cleaning quote",
+      "url": "/contact/",
+      "icons": [
+        {
+          "src": "/mora-cleaning-logo.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Our Services",
+      "short_name": "Services",
+      "description": "View our cleaning services",
+      "url": "/services/",
+      "icons": [
+        {
+          "src": "/mora-cleaning-logo.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

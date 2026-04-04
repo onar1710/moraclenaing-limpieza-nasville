@@ -1,0 +1,14 @@
+# Security policy for moracleaning.us
+# Contact information about security vulnerabilities
+
+Contact: mailto:contact@moracleaning.us
+Contact: https://moracleaning.us/contact/
+Expires: 2027-04-03T23:59:00.000Z
+Encryption: https://moracleaning.us/contact/
+Acknowledgments: https://moracleaning.us/
+Preferred-Languages: en, es
+Canonical: https://moracleaning.us/.well-known/security.txt
+Policy: https://moracleaning.us/security-policy/
+
+# Security researchers can report vulnerabilities through our contact page
+# We appreciate responsible disclosure and will respond within 48 hours
