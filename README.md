@@ -4,6 +4,13 @@ Professional home cleaning service website for Tennessee residents.
 
 **Live Site:** https://moracleaning.us
 
+## 🚀 Auto-Deployment Setup
+
+This project is configured for automatic deployment with Vercel:
+- ✅ Connected to GitHub repository
+- ✅ Auto-build on every push
+- ✅ Ready for Vercel deployment
+
 ## 🚀 Project Structure
 
 Inside of your Astro project, you'll see the following folders and files:
