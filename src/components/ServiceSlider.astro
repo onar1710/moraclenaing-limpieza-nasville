@@ -1,0 +1,282 @@
+---
+export type SlideImage = { src: string; alt?: string };
+
+export interface Props {
+	title?: string;
+	slides?: SlideImage[][];
+	placeholderText?: string;
+	className?: string;
+}
+
+const {
+	title = 'Before & After',
+	slides,
+	placeholderText = 'Before & after photos coming soon',
+	className = '',
+} = Astro.props;
+
+const id = `service-slider-${Math.random().toString(36).slice(2)}`;
+const normalizedSlides = slides && slides.length > 0 ? slides : [[]];
+---
+
+<div class={`service-slider ${className}`.trim()} id={id} data-service-slider>
+	<h2>{title}</h2>
+	<div class="slider" data-slider>
+		<div class="slider-viewport">
+			<button class="slider-arrow left" type="button" data-prev aria-label="Previous image">&lt;</button>
+			<button class="slider-arrow right" type="button" data-next aria-label="Next image">&gt;</button>
+			<div class="slider-track" data-track>
+				{normalizedSlides.map((imgs) => (
+					<div class="slide">
+						{imgs.length === 0 ? (
+							<div class="slide-placeholder">{placeholderText}</div>
+						) : imgs.length === 1 ? (
+							<img class="slide-img" src={imgs[0].src} alt={imgs[0].alt ?? ''} loading="lazy" />
+						) : (
+							<div class="slide-grid">
+								{imgs.map((img) => (
+									<img class="slide-img" src={img.src} alt={img.alt ?? ''} loading="lazy" />
+								))}
+							</div>
+						)}
+					</div>
+				))}
+			</div>
+		</div>
+		<div class="slider-controls" aria-label="Slider controls">
+			<div class="slider-dots" data-dots aria-label="Choose image"></div>
+		</div>
+	</div>
+</div>
+
+<script is:inline>
+	(() => {
+		const root = document.getElementById({JSON.stringify(id)});
+		if (!root) return;
+
+		const slider = root.querySelector('[data-slider]');
+		const track = root.querySelector('[data-track]');
+		const prev = root.querySelector('[data-prev]');
+		const next = root.querySelector('[data-next]');
+		const dots = root.querySelector('[data-dots]');
+		const slides = Array.from(track?.children ?? []);
+		const viewport = root.querySelector('.slider-viewport');
+		if (!slider || !track || !dots || !viewport || slides.length === 0) return;
+
+		let index = 0;
+		const buttons = slides.map((_, i) => {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'dot';
+			b.setAttribute('aria-label', `Go to image ${i + 1}`);
+			b.addEventListener('click', () => setIndex(i));
+			dots.appendChild(b);
+			return b;
+		});
+
+		function setIndex(i) {
+			index = (i + slides.length) % slides.length;
+			track.style.transform = `translateX(${-index * 100}%)`;
+			buttons.forEach((b, bi) => b.classList.toggle('active', bi === index));
+		}
+
+		prev?.addEventListener('click', () => setIndex(index - 1));
+		next?.addEventListener('click', () => setIndex(index + 1));
+
+		let dragging = false;
+		let startX = 0;
+		let deltaX = 0;
+		const threshold = 40;
+
+		function onDown(clientX) {
+			dragging = true;
+			startX = clientX;
+			deltaX = 0;
+			track.style.transition = 'none';
+			viewport.classList.add('is-dragging');
+		}
+
+		function onMove(clientX) {
+			if (!dragging) return;
+			deltaX = clientX - startX;
+			track.style.transform = `translateX(calc(${-index * 100}% + ${deltaX}px))`;
+		}
+
+		function onUp() {
+			if (!dragging) return;
+			dragging = false;
+			viewport.classList.remove('is-dragging');
+			track.style.transition = '';
+			if (Math.abs(deltaX) > threshold) {
+				setIndex(deltaX < 0 ? index + 1 : index - 1);
+			} else {
+				setIndex(index);
+			}
+		}
+
+		viewport.addEventListener('pointerdown', (e) => {
+			if (e.target?.closest?.('.slider-arrow, .dot')) return;
+			if (e.pointerType === 'mouse' && e.button !== 0) return;
+			viewport.setPointerCapture(e.pointerId);
+			onDown(e.clientX);
+		});
+
+		viewport.addEventListener('pointermove', (e) => onMove(e.clientX));
+		viewport.addEventListener('pointerup', onUp);
+		viewport.addEventListener('pointercancel', onUp);
+		viewport.addEventListener('pointerleave', onUp);
+
+		slider.setAttribute('tabindex', '0');
+		slider.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowLeft') setIndex(index - 1);
+			if (e.key === 'ArrowRight') setIndex(index + 1);
+		});
+
+		setIndex(0);
+	})();
+</script>
+
+<style>
+	.slider {
+		margin: 10px 0 18px;
+		max-width: 78ch;
+	}
+
+	.slider-viewport {
+		position: relative;
+		overflow: hidden;
+		border-radius: 16px;
+		border: 1px solid var(--border);
+		background: #ffffff;
+		box-shadow: var(--shadow);
+		touch-action: pan-y;
+		cursor: grab;
+		user-select: none;
+	}
+
+	.slider-viewport.is-dragging {
+		cursor: grabbing;
+	}
+
+	.slider-arrow {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 40px;
+		height: 40px;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.55);
+		background: rgba(0, 0, 0, 0.35);
+		color: #ffffff;
+		font-size: 20px;
+		font-weight: 900;
+		line-height: 1;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		z-index: 2;
+		backdrop-filter: blur(6px);
+	}
+
+	.slider-arrow.left {
+		left: 10px;
+	}
+
+	.slider-arrow.right {
+		right: 10px;
+	}
+
+	.slider-arrow:hover {
+		background: rgba(0, 0, 0, 0.48);
+	}
+
+	.slider-arrow:focus-visible {
+		outline: 3px solid rgba(34, 197, 94, 0.65);
+		outline-offset: 2px;
+	}
+
+	.slider-track {
+		display: flex;
+		width: 100%;
+		transform: translateX(0%);
+		transition: transform 280ms ease;
+	}
+
+	.slide {
+		flex: 0 0 100%;
+		padding: 12px;
+		box-sizing: border-box;
+	}
+
+	.slide-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
+
+	.slide-img {
+		width: 100%;
+		height: auto;
+		border-radius: 14px;
+		display: block;
+	}
+
+	.slide-placeholder {
+		height: 260px;
+		display: grid;
+		place-items: center;
+		border-radius: 14px;
+		border: 1px dashed var(--border);
+		background: #f8fafc;
+		color: var(--muted);
+		font-weight: 750;
+		text-align: center;
+		padding: 12px;
+	}
+
+	.slider-controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 10px;
+	}
+
+	.slider-dots {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		flex: 1;
+	}
+
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 999px;
+		border: 1px solid rgba(0, 0, 0, 0.18);
+		background: rgba(0, 0, 0, 0.12);
+		cursor: pointer;
+	}
+
+	.dot.active {
+		background: var(--green);
+		border-color: rgba(22, 163, 74, 0.6);
+	}
+
+	@media (max-width: 520px) {
+		.slider-arrow {
+			display: none;
+		}
+
+		.slide-grid {
+			grid-template-columns: 1fr 1fr;
+			gap: 8px;
+		}
+
+		.slide-img {
+			height: 180px;
+			object-fit: cover;
+		}
+	}
+</style>

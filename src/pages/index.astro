@@ -1,11 +1,1236 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import AboutUs from '../components/AboutUs.astro';
+import ValueProposition from '../components/ValueProposition.astro';
+import Testimonials from '../components/Testimonials.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const seoTitle = 'House Cleaning Services Tennessee TN | Affordable and Reliable  | Mora Cleaning';
+const title = 'Home cleaning service TN United States';
+const description =
+	'Reliable and detailed home cleaning service in Tennessee (TN), United States. Basic, standard, and deep cleaning for apartments, houses, and rental properties. Flexible scheduling and affordable pricing.';
+const keywords =
+	'house cleaning services in Tennessee, home cleaning in Nashville, house cleaning in Memphis, professional cleaning services in Tennessee, affordable house cleaning Tennessee, house cleaning service, cleaning services near me';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={seoTitle} description={description} keywords={keywords}>
+	<main>
+		<section class="hero">
+			<div class="offer-banner" role="note" aria-label="Offer: 30% off move-in / move-out cleaning">
+				<div class="container">
+					<div class="offer-pill">
+						<strong>OFFER</strong>
+						<span class="offer-text">
+							<span class="offer-sep" aria-hidden="true">•</span>
+							30% off
+							<span class="offer-sep" aria-hidden="true">•</span>
+							Move-in / move-out cleaning
+						</span>
+						<a
+							class="offer-cta"
+							href="https://wa.me/16159878870?text=Hi%20Mora%20Cleaning!%20I%27d%20like%20to%20claim%20the%2030%25%20off%20move-in%20%2F%20move-out%20cleaning%20offer.%20Can%20I%20get%20a%20quote%3F"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Chat on WhatsApp about the 30% off move-in / move-out cleaning offer"
+						>
+							WhatsApp
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="container hero-grid">
+				<div class="hero-copy">
+					<p class="eyebrow">Tennessee (TN) • United States</p>
+					<h1>{title}</h1>
+					<p class="lead">
+						Reliable and detailed house cleaning available. We help keep homes fresh, organized,
+						and comfortable with flexible scheduling and affordable pricing. Our experienced team helps homeowners keep their homes clean, fresh, and comfortable.
+					</p>
+					<div class="cta-row">
+						<a class="btn primary" href="#contact">Get availability & a quote</a>
+						<a class="btn ghost" href="#packages">See cleaning packages</a>
+					</div>
+					<ul class="trust" aria-label="Highlights">
+						<li>Apartments, houses, and rentals</li>
+						<li>Move-in / move-out cleaning</li>
+						<li>Deep cleaning available</li>
+					</ul>
+					<div class="hero-proof" aria-label="Customer rating and completed services">
+						<div class="avatar-stack" aria-hidden="true">
+							<img class="avatar" src="https://i.pravatar.cc/96?img=9" alt="" width="40" height="40" loading="lazy" decoding="async" />
+							<img class="avatar" src="https://i.pravatar.cc/96?img=26" alt="" width="40" height="40" loading="lazy" decoding="async" />
+							<img class="avatar" src="https://i.pravatar.cc/96?img=54" alt="" width="40" height="40" loading="lazy" decoding="async" />
+						</div>
+						<div class="rating" aria-label="5 out of 5 stars">
+							<span class="stars" aria-hidden="true">
+								<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+								<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+								<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+								<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+								<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+							</span>
+							<span class="proof-text">1,078+ services completed successfully</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="hero-card" data-search="general home cleaning kitchen bathroom dusting vacuuming mopping flexible scheduling affordable pricing">
+					<h2 class="card-title">Popular services</h2>
+					<ul class="checklist">
+						<li>General home cleaning</li>
+						<li>Kitchen and bathroom cleaning</li>
+						<li>Dusting and vacuuming</li>
+						<li>Mopping floors</li>
+						<li>Move-in / move-out cleaning</li>
+						<li>Deep cleaning available</li>
+					</ul>
+					<div class="note">
+						<strong>Need something special?</strong> Tell us your request with confidence.
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<AboutUs />
+
+		<section id="services" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>House cleaning services in Tennessee (TN)</h2>
+					<p>
+						We focus on consistent results: a clean, fresh home that feels comfortable. Great for
+						busy families, rentals, and apartments across TN.
+					</p>
+				</div>
+
+				<div class="grid-3">
+					<article class="service-card" data-search="general home cleaning recurring weekly biweekly monthly">
+						<h3>General home cleaning</h3>
+						<p>Ideal for routine upkeep to keep your home fresh and organized.</p>
+					</article>
+					<article class="service-card" data-search="kitchen bathroom cleaning sanitizing toilets sinks shower doors stovetop microwave">
+						<h3>Kitchen & bathroom cleaning</h3>
+						<p>Sanitized sinks, surfaces, toilets, showers, and high-touch areas.</p>
+					</article>
+					<article class="service-card" data-search="dusting vacuuming mopping floors carpets furniture shelves baseboards">
+						<h3>Dusting, vacuuming & mopping</h3>
+						<p>Floors and surfaces cleaned with attention to detail throughout the home.</p>
+					</article>
+					<article class="service-card" data-search="move-in move-out cleaning rental property apartment turnover">
+						<h3>Move-in / move-out cleaning</h3>
+						<p>Great for turnovers, leases, and getting a place ready to live in.</p>
+					</article>
+					<article class="service-card" data-search="deep cleaning detailed baseboards vents fans light fixtures grease removal grout soap buildup">
+						<h3>Deep cleaning</h3>
+						<p>Extra-detailed work for build-up, baseboards, fixtures, and kitchen grease.</p>
+					</article>
+					<article class="service-card" data-search="flexible scheduling affordable pricing quote availability">
+						<h3>Flexible scheduling</h3>
+						<p>We work around your needs and provide clear quotes based on your home.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="packages" class="section section-accent">
+			<div class="container">
+				<div class="section-head">
+					<h2>Cleaning packages</h2>
+					<p>
+						Our residential cleaning services are designed to save you time and give you peace of mind.
+						Whether you need regular cleaning, deep cleaning, or move-in and move-out cleaning, we are here to help.
+						We focus on high-quality cleaning, attention to detail, and excellent customer service.
+					</p>
+				</div>
+
+				<div class="grid-3">
+					<article
+						class="package-card"
+						data-search="refreshing cleaning basic quick clean quick dusting countertops appliances few dishes dishwasher bathroom sinks surfaces toilets vacuuming mopping trash making beds mirrors"
+					>
+						<div class="tag">Basic / Quick Clean</div>
+						<h3 class="package-title">
+							<svg
+								class="package-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M14 4l2 2-6 6-2-2z" />
+								<path d="M8.5 12.5L4 17v3h3l4.5-4.5" />
+								<path d="M12 20h9" />
+							</svg>
+							Refreshing Cleaning
+						</h3>
+						<ul class="package-list">
+							<li>Quick dusting of visible surfaces</li>
+							<li>Cleaning kitchen countertops</li>
+							<li>Cleaning exterior of appliances</li>
+							<li>Washing a few dishes or loading the dishwasher</li>
+							<li>Sanitizing bathroom sinks and surfaces</li>
+							<li>Cleaning toilets inside and outside</li>
+							<li>Vacuuming main areas</li>
+							<li>Mopping main areas</li>
+							<li>Taking out the trash</li>
+							<li>Making beds (without changing sheets)</li>
+							<li>Cleaning small mirrors</li>
+						</ul>
+					</article>
+
+					<article
+						class="package-card"
+						data-search="standard cleaning detailed dusting furniture tables shelves surface cleaning vacuuming carpets microwave inside outside full bathroom cleaning shower doors stovetop backsplash mopping entire home changing sheets"
+					>
+						<div class="tag">Most Popular</div>
+						<h3 class="package-title">
+							<svg
+								class="package-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M20 6L9 17l-5-5" />
+							</svg>
+							Standard Cleaning
+						</h3>
+						<ul class="package-list">
+							<li>Everything from the Refreshing Cleaning</li>
+							<li>Dusting furniture, tables, and shelves</li>
+							<li>Detailed surface cleaning</li>
+							<li>Vacuuming carpets</li>
+							<li>Cleaning exterior and interior of the microwave</li>
+							<li>Full bathroom cleaning</li>
+							<li>Cleaning shower doors</li>
+							<li>Cleaning the stovetop</li>
+							<li>More detailed kitchen cleaning (surfaces + backsplash)</li>
+							<li>Mopping the entire home</li>
+							<li>Making beds (or changing sheets if placed on the bed)</li>
+						</ul>
+					</article>
+
+					<article
+						class="package-card"
+						data-search="deep cleaning fans vents light fixtures behind furniture disinfecting switches doors door handles baseboards grout soap buildup limescale interior windows deep kitchen cleaning cabinet fronts grease removal oven refrigerator"
+					>
+						<div class="tag">Extra Detailed</div>
+						<h3 class="package-title">
+							<svg
+								class="package-icon"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 2l1.8 6H20l-5 3.6L16.8 18 12 14.7 7.2 18 9 11.6 4 8h6.2z" />
+							</svg>
+							Deep Cleaning
+						</h3>
+						<ul class="package-list">
+							<li>Everything from the Standard Cleaning</li>
+							<li>Detailed cleaning of fans, vents, and light fixtures</li>
+							<li>Cleaning behind and underneath movable furniture</li>
+							<li>Disinfecting switches, doors, and door handles</li>
+							<li>Detailed baseboards cleaning</li>
+							<li>Deep bathroom cleaning (grout, soap buildup, light limescale)</li>
+							<li>Cleaning interior windows</li>
+							<li>Deep kitchen cleaning (cabinet fronts, stovetop, visible grease removal)</li>
+						</ul>
+						<div class="note compact">
+							<strong>Add-ons:</strong> Inside the oven, inside the refrigerator, organizing closets or
+							drawers, laundry.
+						</div>
+					</article>
+				</div>
+
+				<div id="no-results" class="no-results" hidden>
+					No matches. Try searching “bathroom”, “move-out”, or “deep cleaning”.
+				</div>
+			</div>
+		</section>
+
+		<ValueProposition />
+
+		<section id="addons" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>Deep clean add-ons & special requests</h2>
+					<p>
+						Add-ons are available for an extra cost only if you request them. If you have any special
+						request, let us know.
+					</p>
+				</div>
+
+				<div class="grid-2">
+					<article class="info-card" data-search="add-ons oven refrigerator">
+						<h3>Optional add-ons</h3>
+						<ul class="bullet">
+							<li>Inside the oven</li>
+							<li>Inside the refrigerator</li>
+						</ul>
+					</article>
+					<article class="info-card" data-search="organizing closets drawers laundry special requests">
+						<h3>Other options</h3>
+						<ul class="bullet">
+							<li>Organizing closets or drawers</li>
+							<li>Laundry</li>
+							<li>Special requests (tell us what you need)</li>
+						</ul>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<Testimonials />
+
+		<section id="contact" class="section section-cta">
+			<div class="container contact-grid">
+				<div>
+					<h2>Send a message for availability and a quote</h2>
+					<p>
+						Share your home size, preferred package (Refreshing, Standard, or Deep Cleaning), and your
+						ideal date/time. We’ll reply with availability and pricing.
+					</p>
+					<ul class="trust small">
+						<li>Serving Tennessee (TN), United States</li>
+						<li>Fast, clear quotes</li>
+						<li>Detail-focused cleaning</li>
+					</ul>
+				</div>
+
+				<form class="quote" action="#" method="post" aria-label="Request a quote form">
+					<div class="field">
+						<label for="name">Name</label>
+						<input id="name" name="name" type="text" placeholder="Your name" />
+					</div>
+					<div class="field">
+						<label for="phone">Phone or email</label>
+						<input id="phone" name="contact" type="text" placeholder="How can we reach you?" />
+					</div>
+					<div class="field">
+						<label for="package">Package</label>
+						<select id="package" name="package">
+							<option>Refreshing Cleaning</option>
+							<option selected>Standard Cleaning</option>
+							<option>Deep Cleaning</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="message">Details</label>
+						<textarea
+							id="message"
+							name="message"
+							rows="4"
+							placeholder="Bedrooms/bathrooms, pets, move-in/move-out, add-ons, and preferred date/time."
+						></textarea>
+					</div>
+					<button class="btn primary" type="submit">Request quote</button>
+					<p class="fineprint">
+						By submitting, you’re requesting a quote for home cleaning service in TN. No payment is
+						collected on this page.
+					</p>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<style>
+		.site-header {
+			position: sticky;
+			top: 0;
+			z-index: 20;
+			background: rgba(255, 255, 255, 0.82);
+			backdrop-filter: blur(12px);
+			border-bottom: 1px solid var(--border);
+		}
+
+		.header-inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 14px 16px;
+			flex-wrap: wrap;
+		}
+
+		@media (max-width: 768px) {
+			.header-inner {
+				justify-content: space-between;
+				padding: 10px 12px;
+			}
+			.brand {
+				flex: 1;
+				justify-content: flex-start;
+				margin-bottom: 0;
+			}
+			.search {
+				width: 100%;
+				max-width: 100%;
+				order: 5;
+			}
+		}
+
+		.nav-toggle {
+			display: none;
+			align-items: center;
+			justify-content: center;
+			gap: 4px;
+			width: 44px;
+			height: 44px;
+			border-radius: 12px;
+			border: 1px solid var(--border);
+			background: rgba(255, 255, 255, 0.92);
+			cursor: pointer;
+		}
+
+		.nav-toggle-bar {
+			display: block;
+			width: 18px;
+			height: 2px;
+			background: var(--text);
+			border-radius: 2px;
+		}
+
+		@media (max-width: 768px) {
+			.nav-toggle {
+				display: inline-flex;
+				order: 2;
+			}
+
+			.nav {
+				display: none;
+				width: 100%;
+				order: 4;
+				flex-direction: column;
+				align-items: stretch;
+				gap: 6px;
+				padding: 10px;
+				border-radius: 14px;
+				border: 1px solid var(--border);
+				background: rgba(255, 255, 255, 0.96);
+				backdrop-filter: blur(12px);
+			}
+
+			.nav.is-open {
+				display: flex;
+			}
+
+			.nav a {
+				padding: 10px 12px;
+				border-radius: 12px;
+			}
+
+			.nav a:hover {
+				background: var(--green-soft);
+			}
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			text-decoration: none;
+			font-weight: 800;
+			letter-spacing: -0.02em;
+			white-space: nowrap;
+		}
+
+		.brand-mark {
+			width: 12px;
+			height: 12px;
+			border-radius: 999px;
+			background: var(--green);
+			box-shadow: 0 0 0 6px var(--green-soft);
+		}
+
+		.brand-text {
+			color: var(--text);
+		}
+
+		.nav {
+			display: flex;
+			gap: 14px;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+
+		.nav a {
+			text-decoration: none;
+			color: var(--text);
+			font-weight: 650;
+			font-size: 14px;
+			padding: 8px 10px;
+			border-radius: 12px;
+		}
+
+		.nav a:hover {
+			background: var(--green-soft);
+		}
+
+		.search {
+			display: flex;
+			min-width: 240px;
+			max-width: 360px;
+			flex: 1;
+			justify-content: flex-end;
+		}
+
+		.search input {
+			width: 100%;
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			padding: 10px 12px;
+			font-size: 14px;
+			outline: none;
+		}
+
+		.search input:focus {
+			border-color: rgba(22, 163, 74, 0.55);
+			box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+		}
+
+		.hero {
+			position: relative;
+			padding: 80px 0;
+			background: var(--green);
+			color: #ffffff;
+			border-bottom: 1px solid var(--green-700);
+		}
+
+		.offer-banner {
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			transform: none;
+			z-index: 3;
+			pointer-events: auto;
+			background: #facc15;
+			border-bottom: 1px solid rgba(133, 77, 14, 0.35);
+		}
+
+		.offer-pill {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-wrap: nowrap;
+			gap: 10px;
+			padding: 10px 12px;
+			border-radius: 0;
+			background: transparent;
+			color: #14532d;
+			border: none;
+			box-shadow: none;
+			letter-spacing: 0.01em;
+			font-size: 14px;
+		}
+
+		.offer-text {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			min-width: 0;
+		}
+
+		.offer-cta {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			height: 34px;
+			padding: 0 12px;
+			border-radius: 999px;
+			background: #16a34a;
+			color: #ffffff;
+			font-weight: 750;
+			letter-spacing: 0.01em;
+			text-decoration: none;
+			border: 2px solid rgba(255, 255, 255, 0.95);
+			box-shadow: 0 10px 20px rgba(11, 15, 20, 0.14);
+			transform: translateZ(0);
+			animation: offerPulse 1.6s ease-in-out infinite;
+		}
+
+		.offer-cta:focus-visible {
+			outline: 3px solid rgba(22, 163, 74, 0.35);
+			outline-offset: 2px;
+		}
+
+		.offer-cta:hover {
+			background: #15803d;
+		}
+
+		@keyframes offerPulse {
+			0%,
+			100% {
+				transform: translateZ(0) scale(1);
+			}
+			50% {
+				transform: translateZ(0) scale(1.05);
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.offer-cta {
+				animation: none;
+			}
+		}
+
+		@media (max-width: 520px) {
+			.offer-pill {
+				justify-content: space-between;
+				gap: 8px;
+				font-size: 13px;
+			}
+
+			.offer-cta {
+				height: 30px;
+				padding: 0 10px;
+				font-size: 13px;
+				animation: none;
+			}
+		}
+
+		@media (max-width: 390px) {
+			.offer-sep {
+				display: none;
+			}
+		}
+
+		.offer-pill strong {
+			letter-spacing: 0.06em;
+		}
+
+		.offer-sep {
+			opacity: 0.6;
+		}
+
+		.hero .eyebrow {
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.hero h1 {
+			color: #ffffff;
+		}
+
+		.hero .lead {
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.hero .btn.primary {
+			background: #ffffff;
+			color: var(--green);
+		}
+
+		.hero .btn.primary:hover {
+			background: #f0f0f0;
+		}
+
+		.hero .btn.ghost {
+			background: transparent;
+			color: #ffffff;
+			border-color: rgba(255, 255, 255, 0.5);
+		}
+
+		.hero .btn.ghost:hover {
+			background: rgba(255, 255, 255, 0.1);
+			border-color: #ffffff;
+		}
+
+		.hero .trust li {
+			background: rgba(255, 255, 255, 0.15);
+			color: #ffffff;
+			border-color: rgba(255, 255, 255, 0.2);
+		}
+
+		.hero-proof {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			margin-top: 18px;
+			flex-wrap: wrap;
+		}
+
+		.avatar-stack {
+			display: flex;
+			align-items: center;
+		}
+
+		.avatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 999px;
+			object-fit: cover;
+			border: 2px solid rgba(255, 255, 255, 0.9);
+			margin-left: -12px;
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+		}
+
+		.avatar:first-child {
+			margin-left: 0;
+		}
+
+		.rating {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.stars {
+			display: inline-flex;
+			align-items: center;
+			gap: 2px;
+			color: #ffd166;
+		}
+
+		.star {
+			width: 18px;
+			height: 18px;
+			fill: currentColor;
+		}
+
+		.proof-text {
+			color: rgba(255, 255, 255, 0.92);
+			font-weight: 650;
+			letter-spacing: -0.01em;
+		}
+
+		.hero-grid {
+			display: grid;
+			grid-template-columns: 1.15fr 0.85fr;
+			gap: 40px;
+			align-items: center;
+		}
+
+		@media (max-width: 992px) {
+			.hero-grid {
+				grid-template-columns: 1fr;
+				gap: 40px;
+				text-align: center;
+			}
+
+			.hero-copy {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+
+			.cta-row {
+				justify-content: center;
+			}
+
+			.trust {
+				justify-content: center;
+			}
+
+			.hero-proof {
+				justify-content: center;
+			}
+
+			.lead {
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
+
+		@media (max-width: 520px) {
+			.hero-proof {
+				flex-direction: column;
+				align-items: center;
+				gap: 10px;
+			}
+
+			.rating {
+				flex-direction: column;
+				align-items: center;
+				gap: 6px;
+			}
+
+			.proof-text {
+				text-align: center;
+				font-size: 14px;
+			}
+
+			.avatar {
+				width: 34px;
+				height: 34px;
+				margin-left: -10px;
+			}
+
+			.star {
+				width: 16px;
+				height: 16px;
+			}
+		}
+
+		.eyebrow {
+			display: inline-flex;
+			gap: 10px;
+			align-items: center;
+			color: var(--muted);
+			font-weight: 700;
+			font-size: 13px;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			margin: 0 0 10px;
+		}
+
+		h1 {
+			margin: 0 0 12px;
+			font-size: clamp(32px, 3vw, 46px);
+			line-height: 1.1;
+			letter-spacing: -0.03em;
+		}
+
+		.lead {
+			margin: 0 0 18px;
+			color: var(--muted);
+			font-size: 16px;
+			max-width: 56ch;
+		}
+
+		.cta-row {
+			display: flex;
+			gap: 12px;
+			align-items: center;
+			flex-wrap: wrap;
+			margin: 18px 0 14px;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			text-decoration: none;
+			border-radius: 14px;
+			padding: 12px 14px;
+			font-weight: 750;
+			border: 1px solid transparent;
+			cursor: pointer;
+			font-size: 14px;
+			line-height: 1;
+			white-space: nowrap;
+		}
+
+		.btn.primary {
+			background: var(--green);
+			color: white;
+			box-shadow: var(--shadow);
+		}
+
+		.btn.primary:hover {
+			background: var(--green-700);
+		}
+
+		.btn.ghost {
+			background: white;
+			color: var(--text);
+			border-color: var(--border);
+		}
+
+		.btn.ghost:hover {
+			border-color: rgba(22, 163, 74, 0.35);
+		}
+
+		.trust {
+			margin: 16px 0 0;
+			padding: 0;
+			list-style: none;
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			color: var(--muted);
+		}
+
+		.trust li {
+			padding: 8px 10px;
+			border: 1px solid var(--border);
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.7);
+		}
+
+		.trust.small li {
+			font-size: 13px;
+		}
+
+		.hero-card {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 18px;
+			box-shadow: var(--shadow);
+		}
+
+		.card-title {
+			margin: 0 0 10px;
+			font-size: 16px;
+			letter-spacing: -0.01em;
+		}
+
+		.checklist,
+		.package-list,
+		.bullet {
+			margin: 0;
+			padding-left: 18px;
+			color: var(--muted);
+		}
+
+		.checklist li,
+		.package-list li,
+		.bullet li {
+			margin: 7px 0;
+		}
+
+		.note {
+			margin-top: 14px;
+			padding: 12px;
+			border-radius: 14px;
+			border: 1px solid rgba(22, 163, 74, 0.22);
+			background: rgba(22, 163, 74, 0.08);
+			color: var(--text);
+			font-size: 14px;
+		}
+
+		.note.compact {
+			margin-top: 12px;
+			font-size: 13px;
+		}
+
+		.section {
+			padding: 80px 0;
+		}
+
+		@media (max-width: 768px) {
+			.section {
+				padding: 50px 0;
+			}
+		}
+
+		.section-accent {
+			background: linear-gradient(180deg, rgba(22, 163, 74, 0.06), rgba(22, 163, 74, 0.02));
+			border-top: 1px solid rgba(11, 15, 20, 0.06);
+			border-bottom: 1px solid rgba(11, 15, 20, 0.06);
+		}
+
+		.section-head h2 {
+			margin: 0 0 10px;
+			font-size: 26px;
+			letter-spacing: -0.02em;
+		}
+
+		.section-head p {
+			margin: 0 0 22px;
+			color: var(--muted);
+			max-width: 76ch;
+		}
+
+		.grid-3 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 24px;
+		}
+
+		.grid-2 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 24px;
+		}
+
+		.service-card,
+		.package-card,
+		.info-card {
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 18px;
+			background: var(--surface);
+		}
+
+		.package-card {
+			background: #ffffff;
+		}
+
+		.service-card h3,
+		.package-card h3,
+		.info-card h3 {
+			margin: 0 0 8px;
+			font-size: 18px;
+			letter-spacing: -0.01em;
+		}
+
+		.package-title {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.package-icon {
+			width: 18px;
+			height: 18px;
+			flex: 0 0 18px;
+			color: #166534;
+		}
+
+		.service-card p,
+		.info-card p {
+			margin: 0;
+			color: var(--muted);
+		}
+
+		.tag {
+			display: inline-flex;
+			align-items: center;
+			padding: 6px 10px;
+			border-radius: 999px;
+			font-size: 12px;
+			font-weight: 750;
+			letter-spacing: 0.02em;
+			border: 1px solid rgba(22, 163, 74, 0.22);
+			background: rgba(22, 163, 74, 0.08);
+			color: var(--text);
+			margin-bottom: 10px;
+		}
+
+		.package-list {
+			margin-top: 10px;
+		}
+
+		.package-card .package-list {
+			background: #166534;
+			border: 2px solid #ffffff;
+			border-radius: 14px;
+			padding: 12px 14px 12px 28px;
+			margin-top: 12px;
+			color: #ffffff;
+		}
+
+		.package-card .package-list li {
+			color: #ffffff;
+		}
+
+		.no-results {
+			margin-top: 16px;
+			padding: 14px 16px;
+			border-radius: var(--radius);
+			border: 1px dashed rgba(22, 163, 74, 0.35);
+			background: rgba(255, 255, 255, 0.7);
+			color: var(--muted);
+		}
+
+		.section-cta {
+			background: radial-gradient(900px 460px at 30% 20%, rgba(22, 163, 74, 0.16), transparent 55%);
+		}
+
+		.contact-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 18px;
+			align-items: start;
+		}
+
+		.quote {
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			background: white;
+			padding: 18px;
+			box-shadow: var(--shadow);
+		}
+
+		.field {
+			display: grid;
+			gap: 8px;
+			margin-bottom: 12px;
+		}
+
+		label {
+			font-weight: 700;
+			font-size: 14px;
+		}
+
+		input,
+		select,
+		textarea {
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			padding: 10px 12px;
+			font-size: 14px;
+			font-family: inherit;
+			outline: none;
+			background: white;
+			color: var(--text);
+		}
+
+		textarea {
+			resize: vertical;
+		}
+
+		input:focus,
+		select:focus,
+		textarea:focus {
+			border-color: rgba(22, 163, 74, 0.55);
+			box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+		}
+
+		.fineprint {
+			margin: 10px 0 0;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.footer {
+			background: var(--green);
+			color: #ffffff;
+			padding: 60px 0 40px;
+			border-top: 1px solid var(--green-700);
+		}
+
+		.footer .brand-text,
+		.footer .brand-mark,
+		.footer p,
+		.footer .footer-links a,
+		.footer .footer-bottom p {
+			color: #ffffff;
+		}
+
+		.footer .brand-mark {
+			background: #ffffff;
+		}
+
+		.footer .footer-links a:hover {
+			color: rgba(255, 255, 255, 0.8);
+			background: rgba(255, 255, 255, 0.1);
+		}
+
+		.footer .footer-bottom {
+			border-top-color: rgba(255, 255, 255, 0.2);
+			color: rgba(255, 255, 255, 0.8);
+		}
+
+		.footer-inner {
+			display: grid;
+			grid-template-columns: 1.5fr 1fr;
+			gap: 40px;
+			margin-bottom: 60px;
+		}
+
+		@media (max-width: 768px) {
+			.footer-inner {
+				grid-template-columns: 1fr;
+				text-align: center;
+				gap: 30px;
+			}
+			.footer-links {
+				justify-content: center;
+				align-items: center;
+			}
+		}
+
+		.footer-brand p {
+			margin: 8px 0 0;
+			color: rgba(255, 255, 255, 0.9);
+			max-width: 52ch;
+		}
+
+		.footer-contact {
+			margin-top: 14px;
+		}
+
+		.footer-line {
+			margin: 8px 0 0;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.footer-line a {
+			color: #ffffff;
+			text-decoration: none;
+			font-weight: 700;
+		}
+
+		.footer-line a:hover {
+			text-decoration: underline;
+		}
+
+		.brand-row {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-weight: 800;
+		}
+
+		.footer-links {
+			display: flex;
+			gap: 26px;
+			align-items: flex-start;
+		}
+
+		.footer-col {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.footer-links a {
+			text-decoration: none;
+			font-weight: 700;
+			padding: 8px 10px;
+			border-radius: 12px;
+		}
+
+		.footer-bottom {
+			margin-top: 14px;
+			padding-top: 14px;
+			border-top: 1px solid rgba(11, 15, 20, 0.06);
+			font-size: 13px;
+		}
+
+		@media (max-width: 960px) {
+			.hero-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.search {
+				min-width: 200px;
+			}
+		}
+
+		@media (max-width: 820px) {
+			.header-inner {
+				flex-wrap: wrap;
+			}
+
+			.nav {
+				order: 3;
+				width: 100%;
+				justify-content: flex-start;
+			}
+
+			.search {
+				order: 2;
+				width: 100%;
+				max-width: none;
+			}
+
+			.grid-3 {
+				grid-template-columns: 1fr;
+			}
+
+			.grid-2 {
+				grid-template-columns: 1fr;
+			}
+
+			.contact-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
 </Layout>

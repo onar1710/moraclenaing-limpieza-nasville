@@ -1,0 +1,151 @@
+---
+---
+
+<section id="about-us" class="section">
+  <div class="container about-grid">
+    <div class="about-content">
+      <span class="eyebrow" style="color: var(--green); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; display: block; margin-bottom: 12px;">Our Story</span>
+      <h2>Who Are We?</h2>
+      <p class="lead" style="font-size: 1.25rem; color: var(--muted); margin-bottom: 24px; font-weight: 500;">We are a team passionate about cleaning and the well-being of families in Tennessee. We understand that a clean home is a happy home.</p>
+      
+      <p style="color: var(--muted); line-height: 1.7; margin-bottom: 30px;">With years of experience in residential services, we have established ourselves as a reliable option for those seeking not just cleaning, but peace of mind. Our commitment is to provide you with free time while we take care of the details.</p>
+
+      <div class="why-choose-us">
+        <h3>Why choose us?</h3>
+        <ul class="reasons-list">
+          <li>
+            <div class="dot" aria-hidden="true"></div>
+            <span>100% verified and trained staff.</span>
+          </li>
+          <li>
+            <div class="dot" aria-hidden="true"></div>
+            <span>Use of safe products for your family and pets.</span>
+          </li>
+          <li>
+            <div class="dot" aria-hidden="true"></div>
+            <span>Satisfaction guarantee: if you're not satisfied, we'll fix it.</span>
+          </li>
+          <li>
+            <div class="dot" aria-hidden="true"></div>
+            <span>Personalized attention and constant communication.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <div class="image-wrapper">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800" alt="Cleaning service professional" />
+        <div class="stats-badge">
+          <span class="number">+500</span>
+          <span class="label">Happy Homes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-choose-us h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .reasons-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .reasons-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .image-wrapper {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .stats-badge {
+    position: absolute;
+    bottom: 30px;
+    right: -20px;
+    background: var(--green);
+    color: white;
+    padding: 24px 32px;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px rgba(22, 163, 74, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stats-badge .number {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .stats-badge .label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 992px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    .about-visual {
+      order: -1;
+    }
+
+    .stats-badge {
+      right: 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 2rem;
+    }
+  }
+</style>

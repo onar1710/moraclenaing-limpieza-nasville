@@ -1,0 +1,356 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Services | Home Cleaning TN';
+const description =
+	'House cleaning services in Tennessee (TN), United States. General home cleaning, kitchen and bathroom cleaning, dusting, vacuuming, mopping, move-in/move-out, and deep cleaning.';
+
+const whatsappBase = 'https://wa.me/16159878870?text=';
+const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
+---
+
+<Layout title={title} description={description}>
+	<main class="page">
+		<section class="hero-services">
+			<div class="container hero-inner">
+				<div class="hero-copy">
+					<h1>Services</h1>
+					<p class="hero-lead">
+						Professional residential cleaning services in Tennessee (TN). Choose a service and message
+						us on WhatsApp to get availability and pricing.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<div class="grid-3">
+					<article class="service-card">
+						<img
+							class="service-photo"
+							src="/mora-cleaning-logo.png"
+							alt="Kitchen cleaning"
+							loading="lazy"
+						/>
+						<div class="service-body">
+							<h3>Kitchen cleaning</h3>
+							<p>Countertops, cabinets, sinks, appliances, and visible surfaces cleaned in detail.</p>
+							<div class="service-cta">
+								<a class="btn info" href="/services/kitchen-cleaning">Information</a>
+							<a
+								class="btn whatsapp"
+								href={
+									whatsappBase +
+									encodeURIComponent(
+										`${whatsappMessagePrefix}kitchen cleaning. Could you share availability and a quote?`
+									)
+								}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								WhatsApp
+							</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<img
+							class="service-photo"
+							src="/mora-cleaning-logo.png"
+							alt="Bathroom cleaning"
+							loading="lazy"
+						/>
+						<div class="service-body">
+							<h3>Bathroom cleaning</h3>
+							<p>Toilets, sinks, showers, fixtures, mirrors, and high-touch areas sanitized.</p>
+							<div class="service-cta">
+								<a class="btn info" href="/services/bathroom-cleaning">Information</a>
+								<a
+									class="btn whatsapp"
+									href={
+										whatsappBase +
+										encodeURIComponent(
+											`${whatsappMessagePrefix}bathroom cleaning. Could you share availability and a quote?`
+										)
+									}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									WhatsApp
+								</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<img
+							class="service-photo"
+							src="/mora-cleaning-logo.png"
+							alt="Dusting and vacuuming"
+							loading="lazy"
+						/>
+						<div class="service-body">
+							<h3>Dusting and vacuuming</h3>
+							<p>Detailed dusting and vacuuming throughout your home, including high-touch areas.</p>
+							<div class="service-cta">
+								<a class="btn info" href="/services/dusting-and-vacuuming">Information</a>
+							<a
+								class="btn whatsapp"
+								href={
+									whatsappBase +
+									encodeURIComponent(
+										`${whatsappMessagePrefix}dusting and vacuuming. Could you share availability and a quote?`
+									)
+								}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								WhatsApp
+							</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<img
+							class="service-photo"
+							src="/mora-cleaning-logo.png"
+							alt="Mopping floors"
+							loading="lazy"
+						/>
+						<div class="service-body">
+							<h3>Mopping floors</h3>
+							<p>Fresh, streak-free floors with careful attention to corners and high-traffic areas.</p>
+							<div class="service-cta">
+								<a class="btn info" href="/services/mopping-floors">Information</a>
+							<a
+								class="btn whatsapp"
+								href={
+									whatsappBase +
+									encodeURIComponent(
+										`${whatsappMessagePrefix}mopping floors. Could you share availability and a quote?`
+									)
+								}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								WhatsApp
+							</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<img
+							class="service-photo"
+							src="/mora-cleaning-logo.png"
+							alt="Move-in / move-out cleaning"
+							loading="lazy"
+						/>
+						<div class="service-body">
+							<h3>Move-in / move-out cleaning</h3>
+							<p>Perfect for moves, lease turnovers, and getting a home ready for the next chapter.</p>
+							<div class="service-cta">
+								<a class="btn info" href="/services/move-in-move-out-cleaning">Information</a>
+							<a
+								class="btn whatsapp"
+								href={
+									whatsappBase +
+									encodeURIComponent(
+										`${whatsappMessagePrefix}move-in / move-out cleaning. Could you share availability and a quote?`
+									)
+								}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								WhatsApp
+							</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<img
+							class="service-photo"
+							src="/mora-cleaning-logo.png"
+							alt="Deep cleaning services"
+							loading="lazy"
+						/>
+						<div class="service-body">
+							<h3>Deep cleaning services</h3>
+							<p>Extra-detailed cleaning for build-up, baseboards, fixtures, and kitchen grease.</p>
+							<div class="service-cta">
+								<a class="btn info" href="/services/deep-cleaning">Information</a>
+							<a
+								class="btn whatsapp"
+								href={
+									whatsappBase +
+									encodeURIComponent(
+										`${whatsappMessagePrefix}deep cleaning services. Could you share availability and a quote?`
+									)
+								}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								WhatsApp
+							</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<img
+							class="service-photo"
+							src="/mora-cleaning-logo.png"
+							alt="Room cleaning services"
+							loading="lazy"
+						/>
+						<div class="service-body">
+							<h3>Room cleaning</h3>
+							<p>Professional room cleaning for bedrooms, living rooms, and common areas across Tennessee.</p>
+							<div class="service-cta">
+								<a class="btn info" href="/services/room-cleaning">Information</a>
+							<a
+								class="btn whatsapp"
+								href={
+									whatsappBase +
+									encodeURIComponent(
+										`${whatsappMessagePrefix}room cleaning. Could you share availability and a quote?`
+									)
+								}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								WhatsApp
+							</a>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	.page {
+		min-height: 60vh;
+	}
+
+	.section {
+		padding: 80px 0;
+	}
+
+	.hero-services {
+		background: var(--green);
+		color: #ffffff;
+		padding: 56px 0;
+		border-bottom: 1px solid var(--green-700);
+	}
+
+	.hero-services h1 {
+		color: #ffffff;
+		margin: 0 0 10px;
+		font-size: 34px;
+		letter-spacing: -0.02em;
+	}
+
+	.hero-lead {
+		margin: 0;
+		color: rgba(255, 255, 255, 0.9);
+		max-width: 70ch;
+	}
+
+	.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 24px;
+	}
+
+	.service-card {
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: #ffffff;
+		overflow: hidden;
+		box-shadow: var(--shadow);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.service-photo {
+		display: block;
+		width: 100%;
+		height: 170px;
+		object-fit: cover;
+		background: rgba(22, 163, 74, 0.06);
+	}
+
+	.service-body {
+		padding: 16px;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+
+	.service-cta {
+		display: flex;
+		gap: 10px;
+		flex-wrap: wrap;
+		margin-top: auto;
+	}
+
+	.service-card h3 {
+		margin: 0 0 8px;
+		font-size: 18px;
+		letter-spacing: -0.01em;
+	}
+
+	.service-card p {
+		margin: 0 0 14px;
+		color: var(--muted);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 40px;
+		padding: 0 14px;
+		border-radius: 999px;
+		text-decoration: none;
+		font-weight: 750;
+		letter-spacing: 0.01em;
+		border: 1px solid transparent;
+	}
+
+	.btn.whatsapp {
+		background: #16a34a;
+		color: #ffffff;
+	}
+
+	.btn.whatsapp:hover {
+		background: #15803d;
+	}
+
+	.btn.info {
+		background: #facc15;
+		color: #14532d;
+		border-color: rgba(133, 77, 14, 0.35);
+	}
+
+	.btn.info:hover {
+		background: #eab308;
+	}
+
+	@media (max-width: 768px) {
+		.section {
+			padding: 50px 0;
+		}
+
+		.hero-services {
+			padding: 44px 0;
+		}
+	}
+</style>

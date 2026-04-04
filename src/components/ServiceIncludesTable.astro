@@ -1,0 +1,171 @@
+---
+export type ServiceRow = {
+	service: string;
+	description: string;
+};
+
+export interface Props {
+	sectionTitle: string;
+	cardTitle: string;
+	rows: ServiceRow[];
+	icon?: string;
+	className?: string;
+}
+
+const { sectionTitle, cardTitle, rows, icon = '✅', className = '' } = Astro.props;
+---
+
+<h2 class={`section-title ${className}`.trim()}>{sectionTitle}</h2>
+<div class="service-table-card" aria-label={cardTitle}>
+	<div class="service-table-head">
+		<span class="service-table-icon" aria-hidden="true">{icon}</span>
+		<h3 class="service-table-title">{cardTitle}</h3>
+	</div>
+	<div class="service-table-wrap">
+		<table class="service-table">
+			<thead>
+				<tr>
+					<th scope="col">Service</th>
+					<th scope="col">Specific Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				{rows.map((r) => (
+					<tr>
+						<th scope="row">{r.service}</th>
+						<td>{r.description}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<style>
+	.section-title {
+		display: inline-block;
+		background: #ffffff;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		padding: 8px 12px;
+		box-shadow: var(--shadow);
+	}
+
+	.service-table-card {
+		margin-top: 12px;
+		background: var(--green);
+		color: #ffffff;
+		border-radius: 16px;
+		padding: 16px;
+		box-shadow: var(--shadow);
+	}
+
+	.service-table-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 12px;
+	}
+
+	.service-table-icon {
+		width: 34px;
+		height: 34px;
+		display: grid;
+		place-items: center;
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.18);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		font-size: 18px;
+	}
+
+	.service-table-title {
+		margin: 0;
+		font-size: 16px;
+		letter-spacing: -0.01em;
+	}
+
+	.service-table-wrap {
+		overflow: hidden;
+		border-radius: 12px;
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		background: rgba(255, 255, 255, 0.08);
+	}
+
+	.service-table {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+
+	.service-table th,
+	.service-table td {
+		text-align: left;
+		vertical-align: top;
+		padding: 12px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+	}
+
+	.service-table tbody th,
+	.service-table tbody td {
+		background: #facc15;
+		color: #111827;
+	}
+
+	.service-table thead th {
+		font-size: 13px;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		opacity: 0.95;
+	}
+
+	.service-table tbody th {
+		font-weight: 800;
+		white-space: normal;
+	}
+
+	@media (max-width: 720px) {
+		.service-table,
+		.service-table tbody,
+		.service-table tr,
+		.service-table th,
+		.service-table td {
+			display: block;
+			width: 100%;
+		}
+
+		.service-table thead {
+			display: none;
+		}
+
+		.service-table tr {
+			padding: 12px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+			background: #facc15;
+			color: #111827;
+			border-radius: 12px;
+			margin: 0 0 10px;
+		}
+
+		.service-table tr:last-child {
+			border-bottom: 0;
+			margin-bottom: 0;
+		}
+
+		.service-table th,
+		.service-table td {
+			padding: 0;
+			border-bottom: 0;
+			background: transparent;
+			color: inherit;
+		}
+
+		.service-table tbody th {
+			margin: 0 0 6px;
+		}
+
+		.service-table td {
+			opacity: 0.95;
+			line-height: 1.45;
+		}
+	}
+</style>

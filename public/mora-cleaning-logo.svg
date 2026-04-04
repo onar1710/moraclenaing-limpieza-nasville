@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="96" viewBox="0 0 420 96" role="img" aria-label="MORA CLEANING">
+  <defs>
+    <linearGradient id="houseGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16a34a" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#16a34a" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(10,10)">
+    <g transform="translate(0,0)">
+      <path d="M36 6L8 28v38a6 6 0 0 0 6 6h44a6 6 0 0 0 6-6V28L36 6Z" fill="url(#houseGlow)" stroke="#16a34a" stroke-opacity="0.35" stroke-width="2" />
+      <path d="M20 34h14v16H20z" fill="none" stroke="#16a34a" stroke-opacity="0.45" stroke-width="2" />
+      <path d="M42 34h12v10H42z" fill="none" stroke="#16a34a" stroke-opacity="0.45" stroke-width="2" />
+
+      <g transform="translate(6,8)" stroke="#0b1a10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M18 58 L42 16" />
+        <path d="M44 60 L25 28" />
+        <path d="M12 64 h16" />
+        <path d="M8 67 h20" />
+        <path d="M4 70 h24" />
+        <path d="M39 64 l16 0" />
+        <path d="M38 66 l18 0" />
+        <path d="M37 68 l20 0" />
+        <path d="M56 62 l-4 10" />
+        <path d="M54 58 l-10 0" />
+        <path d="M58 58 l-10 0" />
+      </g>
+
+      <g transform="translate(6,8)" fill="#16a34a" opacity="0.16">
+        <circle cx="52" cy="20" r="3" />
+        <circle cx="16" cy="22" r="2.5" />
+        <circle cx="26" cy="12" r="2" />
+      </g>
+    </g>
+
+    <g transform="translate(86,20)">
+      <text x="0" y="26" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial" font-size="30" font-weight="900" letter-spacing="0.06em" fill="#000000">MORA</text>
+      <text x="0" y="54" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial" font-size="20" font-weight="700" letter-spacing="0.12em" fill="#16a34a">CLEANING</text>
+    </g>
+  </g>
+</svg>

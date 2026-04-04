@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AboutUs from '../components/AboutUs.astro';
+
+const title = 'About Us | Home Cleaning TN';
+const description = 'Learn more about Home Cleaning TN and why customers choose us in Tennessee.';
+---
+
+<Layout title={title} description={description}>
+	<main class="page">
+		<AboutUs />
+	</main>
+</Layout>
+
+<style>
+	.page {
+		min-height: 60vh;
+	}
+</style>

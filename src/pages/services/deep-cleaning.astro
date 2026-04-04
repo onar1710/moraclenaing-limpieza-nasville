@@ -1,0 +1,614 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceIncludesTable from '../../components/ServiceIncludesTable.astro';
+
+const title = 'Deep Cleaning Services in Tennessee';
+const description = 'A Truly Thorough Clean for Your Home';
+---
+
+<Layout title={title} description={description}>
+	<main class="page">
+		<section class="hero">
+			<div class="container">
+				<h1>Deep Cleaning Services in Tennessee</h1>
+				<p class="hero-lead">
+					A Truly Thorough Clean for Your Home
+				</p>
+				<div class="hero-proof" aria-label="Customer rating and completed services">
+					<div class="avatar-stack" aria-hidden="true">
+						<img class="avatar" src="https://i.pravatar.cc/96?img=14" alt="" width="40" height="40" loading="lazy" decoding="async" />
+						<img class="avatar" src="https://i.pravatar.cc/96?img=41" alt="" width="40" height="40" loading="lazy" decoding="async" />
+						<img class="avatar" src="https://i.pravatar.cc/96?img=58" alt="" width="40" height="40" loading="lazy" decoding="async" />
+					</div>
+					<div class="rating" aria-label="5 out of 5 stars">
+						<span class="stars" aria-hidden="true">
+							<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+							<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+							<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+							<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+							<svg class="star" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+						</span>
+						<span class="proof-text">611+ services completed successfully</span>
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="section">
+			<div class="container">
+				<p>
+					Sometimes a regular cleaning just isn’t enough. Over time, dirt, grease, dust, and buildup accumulate in areas that are often overlooked during routine cleaning.
+				</p>
+				<p>
+					Our deep cleaning services in Tennessee provide a detailed, top-to-bottom cleaning designed to refresh your entire home. We focus on the areas that need extra attention, helping restore cleanliness and comfort to your living space.
+				</p>
+				<p>
+					Whether you’re preparing for guests, seasonal cleaning, or starting regular cleaning services, our professional cleaners ensure your home feels fresh and spotless.
+				</p>
+				<p>✨ Experience the feeling of a truly deep-cleaned home.</p>
+
+				<h2>Impeccable results</h2>
+				<div class="slider" data-slider>
+					<div class="slider-viewport">
+						<button class="slider-arrow left" type="button" data-prev aria-label="Previous image">&lt;</button>
+						<button class="slider-arrow right" type="button" data-next aria-label="Next image">&gt;</button>
+						<div class="slider-track" data-track>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(1).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(2).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(3).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(4).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(5).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(6).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(7).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+							<div class="slide">
+								<img class="slide-img" src="/antes-despues/Deep%20cleaning%20services%20(8).jpg" alt="Deep cleaning results" loading="lazy" />
+							</div>
+						</div>
+					</div>
+					<div class="slider-controls" aria-label="Slider navigation">
+						<div class="slider-dots" data-dots></div>
+					</div>
+				</div>
+
+				<h2>What’s Included in Our Deep Cleaning Service</h2>
+				<p>
+					Our deep cleaning service goes beyond basic cleaning to target buildup and hidden dirt throughout your home.
+				</p>
+				<p>Deep Cleaning Services</p>
+				<ServiceIncludesTable
+					sectionTitle="Deep Cleaning Services"
+					cardTitle="Deep Cleaning Services"
+					rows={[
+						{
+							service: '1. Detailed dusting',
+							description: 'Dust furniture, shelves, baseboards, window sills, and decorative items',
+						},
+						{
+							service: '2. Clean kitchen surfaces',
+							description: 'Deep clean countertops, sink, backsplash, and exterior appliances',
+						},
+						{
+							service: '3. Clean bathroom surfaces',
+							description: 'Disinfect sinks, toilets, showers, bathtubs, and mirrors',
+						},
+						{
+							service: '4. Remove built-up grime',
+							description: 'Clean grease, stains, and residue from high-use surfaces',
+						},
+						{
+							service: '5. Clean baseboards and edges',
+							description: 'Remove dust and buildup from baseboards and corners',
+						},
+						{
+							service: '6. Vacuum carpets and rugs',
+							description: 'Thorough vacuuming to remove dirt and dust',
+						},
+						{ service: '7. Sweep and mop floors', description: 'Deep clean hard floors throughout the home' },
+						{
+							service: '8. Clean doors and handles',
+							description: 'Remove fingerprints and marks from doors and handles',
+						},
+						{
+							service: '9. Clean light switches and fixtures',
+							description: 'Wipe and disinfect frequently touched surfaces',
+						},
+						{
+							service: '10. Final inspection',
+							description: 'Ensure every area has been cleaned thoroughly',
+						},
+					]}
+				/>
+				<p>
+					Our goal is to provide professional deep house cleaning services in Tennessee that leave your home refreshed and spotless.
+				</p>
+
+				<h2>Why Homeowners in Tennessee Choose Us</h2>
+				<p>
+					Not all cleaning companies provide true deep cleaning. Our team focuses on detail, quality, and customer satisfaction.
+				</p>
+				<ul>
+					<li>✔ 5+ Years of Cleaning Experience</li>
+					<li>✔ Eco-Friendly Cleaning Products</li>
+					<li>✔ 100% Satisfaction Guarantee</li>
+					<li>✔ Reliable and Professional Team</li>
+					<li>✔ Flexible Scheduling</li>
+				</ul>
+
+				<h2>Real Client Reviews</h2>
+				<p>⭐ ⭐ ⭐ ⭐ ⭐</p>
+				<p>"The deep cleaning service made our home feel brand new."</p>
+				<p>— Amanda K.</p>
+				<p>⭐ ⭐ ⭐ ⭐ ⭐</p>
+				<p>"They cleaned areas we didn’t even think about. Highly recommend."</p>
+				<p>— Brian T.</p>
+				<p>⭐ ⭐ ⭐ ⭐ ⭐</p>
+				<p>"Very professional team with great attention to detail."</p>
+				<p>— Melissa R.</p>
+				<p>(Aquí puedes agregar fotos de antes/después.)</p>
+
+				<h2>Deep Cleaning Services in Tennessee Cities</h2>
+				<p>We proudly provide deep house cleaning services across Tennessee, including:</p>
+				<ul>
+					<li>Deep cleaning in Nashville</li>
+					<li>House cleaning in Memphis</li>
+					<li>Cleaning services in Franklin</li>
+					<li>Residential cleaning in Murfreesboro</li>
+					<li>House cleaning in Brentwood</li>
+				</ul>
+				<p>
+					Our goal is to help homeowners maintain clean, comfortable homes throughout Tennessee.
+				</p>
+
+				<h2>Perfect for When Your Home Needs Extra Attention</h2>
+				<p>Deep cleaning is ideal for:</p>
+				<ul>
+					<li>Seasonal cleaning (spring cleaning)</li>
+					<li>Preparing your home for guests</li>
+					<li>Homes that haven’t been cleaned in a while</li>
+					<li>First-time professional cleaning</li>
+					<li>Starting recurring cleaning services</li>
+				</ul>
+				<p>Imagine walking into a home that feels completely refreshed and spotless.</p>
+
+				<h2>Frequently Asked Questions</h2>
+				<h3>How long does deep cleaning take?</h3>
+				<p>
+					Deep cleaning usually takes 2 to 4 hours, depending on the size and condition of the home.
+				</p>
+				<h3>How is deep cleaning different from regular cleaning?</h3>
+				<p>
+					Deep cleaning focuses on areas that are often overlooked, such as baseboards, corners, and built-up grime.
+				</p>
+				<h3>Do you bring your own cleaning supplies?</h3>
+				<p>Yes. Our team brings professional cleaning equipment and supplies.</p>
+				<h3>Can deep cleaning be scheduled regularly?</h3>
+				<p>
+					Yes. Many clients schedule deep cleaning before starting recurring house cleaning services.
+				</p>
+
+				<h2>Get Your Free Cleaning Quote in 2 Minutes</h2>
+				<p>
+					If you're looking for professional deep cleaning services in Tennessee, our team is ready to help.
+				</p>
+				<ul>
+					<li>✔ Fast booking</li>
+					<li>✔ Professional cleaners</li>
+					<li>✔ Affordable pricing</li>
+				</ul>
+				<p>Book your cleaning today and enjoy a deeply cleaned home.</p>
+
+				<a
+					class="cta-box"
+					href={
+						`https://wa.me/16159878870?text=${encodeURIComponent(
+							"Hi Mora Cleaning! I'm interested in deep cleaning. Could you share availability and a quote?"
+						)}`
+					}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Request a free quote"
+				>
+					<p class="cta-title">Get Your Free Quote in 2 Minutes</p>
+					<p class="cta-sub">Or book your cleaning today.</p>
+					<span class="cta-action" aria-hidden="true">Get Free Quote</span>
+				</a>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<script is:inline>
+	(() => {
+		const root = document.querySelector('[data-slider]');
+		if (!root) return;
+
+		const track = root.querySelector('[data-track]');
+		const prev = root.querySelector('[data-prev]');
+		const next = root.querySelector('[data-next]');
+		const dots = root.querySelector('[data-dots]');
+		const slides = Array.from(track?.children ?? []);
+		const viewport = root.querySelector('.slider-viewport');
+		if (!track || !dots || !viewport || slides.length === 0) return;
+
+		let index = 0;
+		const buttons = slides.map((_, i) => {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'dot';
+			b.setAttribute('aria-label', `Go to image ${i + 1}`);
+			b.addEventListener('click', () => setIndex(i));
+			dots.appendChild(b);
+			return b;
+		});
+
+		function setIndex(i) {
+			index = (i + slides.length) % slides.length;
+			track.style.transform = `translateX(${-index * 100}%)`;
+			buttons.forEach((b, bi) => b.classList.toggle('active', bi === index));
+		}
+
+		prev?.addEventListener('click', () => setIndex(index - 1));
+		next?.addEventListener('click', () => setIndex(index + 1));
+
+		let dragging = false;
+		let startX = 0;
+		let deltaX = 0;
+		const threshold = 40;
+
+		function onDown(clientX) {
+			dragging = true;
+			startX = clientX;
+			deltaX = 0;
+			track.style.transition = 'none';
+			viewport.classList.add('is-dragging');
+		}
+
+		function onMove(clientX) {
+			if (!dragging) return;
+			deltaX = clientX - startX;
+			track.style.transform = `translateX(calc(${-index * 100}% + ${deltaX}px))`;
+		}
+
+		function onUp() {
+			if (!dragging) return;
+			dragging = false;
+			viewport.classList.remove('is-dragging');
+			track.style.transition = '';
+			if (Math.abs(deltaX) > threshold) {
+				setIndex(deltaX < 0 ? index + 1 : index - 1);
+			} else {
+				setIndex(index);
+			}
+		}
+
+		viewport.addEventListener('pointerdown', (e) => {
+			if (e.target?.closest?.('.slider-arrow, .dot')) return;
+			if (e.pointerType === 'mouse' && e.button !== 0) return;
+			viewport.setPointerCapture(e.pointerId);
+			onDown(e.clientX);
+		});
+
+		viewport.addEventListener('pointermove', (e) => onMove(e.clientX));
+		viewport.addEventListener('pointerup', onUp);
+		viewport.addEventListener('pointercancel', onUp);
+		viewport.addEventListener('pointerleave', onUp);
+
+		setIndex(0);
+	})();
+</script>
+
+<style>
+	.page {
+		min-height: 60vh;
+	}
+
+	.section {
+		padding: 70px 0;
+	}
+
+	.hero {
+		background: var(--green);
+		color: #ffffff;
+		padding: 48px 0;
+		border-bottom: 1px solid var(--green-700);
+	}
+
+	.hero h1 {
+		margin: 0 0 10px;
+		font-size: 34px;
+		letter-spacing: -0.02em;
+		color: #ffffff;
+	}
+
+	.hero-lead {
+		margin: 0;
+		color: rgba(255, 255, 255, 0.9);
+		max-width: 100%;
+	}
+
+	.hero-proof {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 16px;
+		flex-wrap: wrap;
+	}
+
+	.avatar-stack {
+		display: flex;
+		align-items: center;
+	}
+
+	.avatar {
+		width: 40px;
+		height: 40px;
+		border-radius: 999px;
+		object-fit: cover;
+		border: 2px solid rgba(255, 255, 255, 0.9);
+		margin-left: -12px;
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+	}
+
+	.avatar:first-child {
+		margin-left: 0;
+	}
+
+	.rating {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.stars {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		color: #ffd166;
+	}
+
+	.star {
+		width: 18px;
+		height: 18px;
+		fill: currentColor;
+	}
+
+	.proof-text {
+		color: rgba(255, 255, 255, 0.92);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	@media (max-width: 520px) {
+		.slider-arrow {
+			display: none;
+		}
+
+		.avatar {
+			width: 34px;
+			height: 34px;
+			margin-left: -10px;
+		}
+
+		.star {
+			width: 16px;
+			height: 16px;
+		}
+
+		.slide-img {
+			height: 180px;
+			object-fit: cover;
+		}
+	}
+
+	.cta-box {
+		margin-top: 16px;
+		border: 1px solid var(--border);
+		border-radius: 16px;
+		background: rgba(22, 163, 74, 0.08);
+		padding: 18px;
+		max-width: 100%;
+		display: block;
+		text-decoration: none;
+	}
+
+	.cta-box:hover {
+		background: rgba(22, 163, 74, 0.12);
+		border-color: rgba(22, 163, 74, 0.35);
+	}
+
+	.cta-box:focus-visible {
+		outline: 3px solid rgba(22, 163, 74, 0.35);
+		outline-offset: 3px;
+	}
+
+	.cta-title {
+		margin: 0 0 8px;
+		font-weight: 800;
+		color: var(--text);
+	}
+
+	.cta-sub {
+		margin: 0 0 12px;
+		color: var(--text);
+	}
+
+	.cta-action {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 42px;
+		padding: 0 14px;
+		border-radius: 14px;
+		background: var(--green);
+		color: #ffffff;
+		font-weight: 800;
+		letter-spacing: -0.01em;
+		box-shadow: 0 10px 22px rgba(11, 15, 20, 0.12);
+		pointer-events: none;
+	}
+
+	.cta-box:hover .cta-action {
+		background: var(--green-700);
+	}
+
+	h2 {
+		margin: 26px 0 10px;
+		font-size: 22px;
+		letter-spacing: -0.01em;
+	}
+
+	p {
+		margin: 0 0 14px;
+		color: var(--text);
+		max-width: 100%;
+	}
+
+	ul {
+		margin: 0 0 14px;
+		color: var(--text);
+		padding-left: 18px;
+	}
+
+	li {
+		margin: 8px 0;
+	}
+
+	.slider {
+		margin: 10px 0 18px;
+		max-width: 100%;
+	}
+
+	.slider-viewport {
+		position: relative;
+		overflow: hidden;
+		border-radius: 16px;
+		border: 1px solid var(--border);
+		background: #ffffff;
+		box-shadow: var(--shadow);
+		touch-action: pan-y;
+		cursor: grab;
+		user-select: none;
+	}
+
+	.slider-viewport.is-dragging {
+		cursor: grabbing;
+	}
+
+	.slider-arrow {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 40px;
+		height: 40px;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.55);
+		background: rgba(0, 0, 0, 0.35);
+		color: #ffffff;
+		font-size: 20px;
+		font-weight: 900;
+		line-height: 1;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		z-index: 2;
+		backdrop-filter: blur(6px);
+	}
+
+	.slider-arrow.left {
+		left: 10px;
+	}
+
+	.slider-arrow.right {
+		right: 10px;
+	}
+
+	.slider-arrow:hover {
+		background: rgba(0, 0, 0, 0.48);
+	}
+
+	.slider-arrow:focus-visible {
+		outline: 3px solid rgba(34, 197, 94, 0.65);
+		outline-offset: 2px;
+	}
+
+	.slider-track {
+		display: flex;
+		width: 100%;
+		transform: translateX(0%);
+		transition: transform 280ms ease;
+	}
+
+	.slide {
+		flex: 0 0 100%;
+		padding: 12px;
+		box-sizing: border-box;
+	}
+
+	.slide-img {
+		width: 100%;
+		height: 360px;
+		object-fit: cover;
+		border-radius: 14px;
+		display: block;
+	}
+
+	@media (max-width: 768px) {
+		.slide-img {
+			height: 260px;
+		}
+	}
+
+	.slider-controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 10px;
+	}
+
+	.slider-dots {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		flex: 1;
+	}
+
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 999px;
+		border: 1px solid rgba(15, 23, 42, 0.25);
+		background: transparent;
+		cursor: pointer;
+		padding: 0;
+	}
+
+	.dot.active {
+		background: var(--green);
+		border-color: var(--green);
+	}
+
+	@media (max-width: 768px) {
+		.hero {
+			padding: 40px 0;
+		}
+
+		.section {
+			padding: 50px 0;
+		}
+	}
+</style>

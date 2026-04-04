@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Refund Policy | Home Cleaning TN';
+const description = 'Refund Policy for Home Cleaning TN.';
+---
+
+<Layout title={title} description={description}>
+	<main class="legal">
+		<div class="container">
+			<h1>Refund Policy</h1>
+			<p class="muted">Last updated: {new Date().toLocaleDateString()}</p>
+
+			<p>
+				This Refund Policy describes how refunds and service adjustments are handled for Home Cleaning TN.
+			</p>
+
+			<h2>Satisfaction</h2>
+			<p>
+				If you are not satisfied with a completed service, please contact us as soon as possible. We may
+				offer a re-clean of specific areas or an adjustment depending on the situation.
+			</p>
+
+			<h2>Cancellations</h2>
+			<p>
+				If you need to cancel or reschedule, please contact us in advance. Same-day cancellations may be
+				subject to a fee depending on scheduling constraints.
+			</p>
+
+			<h2>Contact</h2>
+			<p>
+				Email: <a href="mailto:contact@moracleaning.us">contact@moracleaning.us</a><br />
+				Phone: <a href="tel:+16159878870">(615) 987-8870</a>
+			</p>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.legal {
+		padding: 80px 0;
+	}
+
+	h1 {
+		margin: 0 0 10px;
+	}
+
+	.muted {
+		color: var(--muted);
+		margin: 0 0 24px;
+	}
+
+	h2 {
+		margin: 28px 0 10px;
+	}
+
+	a {
+		color: var(--green);
+	}
+</style>

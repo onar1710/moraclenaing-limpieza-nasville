@@ -1,10 +1,8 @@
-# Astro Starter Kit: Basics
+# Mora Cleaning Website
 
-```sh
-npm create astro@latest -- --template basics
-```
+Professional home cleaning service website for Tennessee residents.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Live Site:** https://moracleaning.us
 
 ## 🚀 Project Structure
 
@@ -13,20 +11,37 @@ Inside of your Astro project, you'll see the following folders and files:
 ```text
 /
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.ico
+│   ├── favicon.svg
+│   ├── mora-cleaning-logo.png
+│   ├── mora-cleaning-logo.svg
+│   └── antes-despues/
 ├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+│   ├── assets/
+│   ├── components/
+│   │   ├── AboutUs.astro
+│   │   ├── ServiceIncludesTable.astro
+│   │   ├── ServiceSlider.astro
+│   │   ├── Testimonials.astro
+│   │   ├── ValueProposition.astro
+│   │   └── Welcome.astro
+│   ├── layouts/
+│   │   └── Layout.astro
+│   └── pages/
+│       ├── index.astro
+│       ├── about-us.astro
+│       ├── contact.astro
+│       ├── services/
+│       ├── cookie-policy.astro
+│       ├── privacy-policy.astro
+│       ├── legal-notice.astro
+│       ├── refund-policy.astro
+│       └── terms-of-service.astro
+├── package.json
+├── astro.config.mjs
+├── netlify.toml
+└── vercel.json
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
 
 ## 🧞 Commands
 
@@ -41,6 +56,51 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## 🌐 Deployment
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Netlify
+1. Connect your repository to Netlify
+2. Set build command: `npm run build`
+3. Set publish directory: `dist`
+4. Deploy!
+
+### Vercel
+1. Connect your repository to Vercel
+2. Build settings are automatically configured via `vercel.json`
+3. Deploy!
+
+### Other Static Hosting
+1. Run `npm run build`
+2. Upload the `dist/` folder to your hosting provider
+3. Ensure your domain points to: `https://moracleaning.us`
+
+## 📧 Contact Information
+
+- **Phone:** (615) 987-8870
+- **Email:** contact@moracleaning.us
+- **Address:** 817 Brentridge Pl, Antioch, TN 37013-3766
+
+## 🔄 Social Media
+
+- **Facebook:** https://www.facebook.com/MoraCleaningAnd/
+- **Instagram:** https://www.instagram.com/moracleaningand/
+- **Twitter/X:** https://x.com/moracleaning1
+
+## 🛠️ Tech Stack
+
+- **Framework:** Astro 6.1.3
+- **Styling:** CSS with CSS Variables
+- **Deployment:** Static Site Generation
+- **Domain:** moracleaning.us
+
+## 📋 Features
+
+- ✅ Responsive Design
+- ✅ Professional Cookie Consent Banner
+- ✅ Contact Form with Multiple Fields
+- ✅ Social Media Integration
+- ✅ Service Pages with Detailed Information
+- ✅ Testimonials Slider
+- ✅ SEO Optimized
+- ✅ Accessibility Features
+- ✅ Fast Loading Performance

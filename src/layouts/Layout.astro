@@ -1,23 +1,917 @@
+---
+type Props = {
+	title: string;
+	description?: string;
+	keywords?: string;
+};
+
+const { title, description, keywords } = Astro.props;
+
+// Get the current URL for canonical link
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="theme-color" content="#16a34a" />
+		<meta name="robots" content="index, follow" />
+		{description ? <meta name="description" content={description} /> : null}
+		{keywords ? <meta name="keywords" content={keywords} /> : null}
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		{description ? <meta property="og:description" content={description} /> : null}
+		<meta property="og:url" content={canonicalURL} />
+		<link rel="canonical" href={canonicalURL} />
+		<title>{title}</title>
 	</head>
 	<body>
+		<header class="site-header">
+			<div class="container header-inner">
+				<a class="brand" href="/" aria-label="Home cleaning service TN">
+					<img class="brand-logo" src="/mora-cleaning-logo.png" alt="MORA CLEANING" height="86" />
+					<span class="brand-name" aria-hidden="true">MORA CLEANING</span>
+					<span class="sr-only">MORA CLEANING</span>
+				</a>
+
+				<button
+					class="search-toggle"
+					type="button"
+					id="search-toggle"
+					aria-label="Open search"
+					aria-controls="search-form"
+					aria-expanded="false"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="11" cy="11" r="8"></circle>
+						<path d="m21 21-4.3-4.3"></path>
+					</svg>
+				</button>
+
+				<button
+					class="nav-toggle"
+					type="button"
+					id="nav-toggle"
+					aria-label="Open menu"
+					aria-controls="main-nav"
+					aria-expanded="false"
+				>
+					<span class="nav-toggle-bar" aria-hidden="true"></span>
+					<span class="nav-toggle-bar" aria-hidden="true"></span>
+					<span class="nav-toggle-bar" aria-hidden="true"></span>
+				</button>
+
+				<nav class="nav" id="main-nav" aria-label="Main">
+					<a href="/services">Services</a>
+					<a href="/about">About</a>
+					<a href="/contact">Contact</a>
+				</nav>
+
+				<form
+					class="search"
+					id="search-form"
+					role="search"
+					aria-label="Search services and packages"
+				>
+					<label class="sr-only" for="site-search">Search</label>
+					<input
+						id="site-search"
+						name="q"
+						type="search"
+						placeholder="Search: deep, move-out, bathroom..."
+						autocomplete="off"
+					/>
+				</form>
+			</div>
+		</header>
+
 		<slot />
+		
+		<!-- Cookie Consent Banner -->
+		<div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-description">
+			<div class="cookie-banner-inner">
+				<div class="cookie-content">
+					<h3 id="cookie-title">Cookie Notice</h3>
+					<p id="cookie-description">
+						We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
+						By clicking "Accept All", you consent to our use of cookies.
+					</p>
+					<div class="cookie-links">
+						<a href="/cookie-policy" class="cookie-link">Cookie Policy</a>
+						<a href="/privacy-policy" class="cookie-link">Privacy Policy</a>
+					</div>
+				</div>
+				<div class="cookie-actions">
+					<button type="button" class="cookie-btn secondary" id="cookie-reject">Reject Non-Essential</button>
+					<button type="button" class="cookie-btn primary" id="cookie-accept">Accept All</button>
+				</div>
+			</div>
+		</div>
+
+		<a
+			class="whatsapp-float"
+			href="https://wa.me/16159878870?text=Hi%20Mora%20Cleaning!%20I%27m%20interested%20in%20your%20cleaning%20services.%20Could%20you%20please%20share%20availability%20and%20pricing%3F"
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Chat on WhatsApp to request cleaning information"
+		>
+			<img class="whatsapp-icon" src="/whatsapp.png" alt="" width="26" height="26" />
+			<span class="sr-only">WhatsApp</span>
+		</a>
+
+		<footer class="footer">
+			<div class="container footer-inner">
+				<div class="footer-brand">
+					<div class="brand-row">
+						<img class="footer-logo" src="/mora-cleaning-logo.png" alt="MORA CLEANING" height="86" />
+						<span class="footer-name" aria-hidden="true">MORA CLEANING</span>
+						<span class="sr-only">MORA CLEANING</span>
+					</div>
+					<p>Reliable home cleaning in Tennessee (TN), United States.</p>
+					<div class="footer-contact" aria-label="Contact information">
+						<p class="footer-line">817 BRENTRIDGE PL<br />ANTIOCH, TN 37013-3766</p>
+						<p class="footer-line">
+							<a href="mailto:contact@moracleaning.us">contact@moracleaning.us</a>
+						</p>
+						<p class="footer-line">
+							<a href="tel:+16159878870">(615) 987-8870</a>
+						</p>
+					</div>
+					<div class="social-links" aria-label="Social media">
+						<a href="https://www.facebook.com/MoraCleaningAnd/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</a>
+						<a href="https://www.instagram.com/moracleaningand/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+								<path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="currentColor" stroke-width="2"/>
+								<line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+							</svg>
+						</a>
+						<a href="https://x.com/moracleaning1" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</a>
+					</div>
+				</div>
+				<div class="footer-links" aria-label="Footer navigation">
+					<div class="footer-col" aria-label="Pages">
+						<a href="/services">Services</a>
+						<a href="/about">About</a>
+						<a href="/contact">Contact</a>
+					</div>
+					<div class="footer-col" aria-label="Legal">
+						<a href="/privacy-policy">Privacy Policy</a>
+						<a href="/cookie-policy">Cookie Policy</a>
+						<a href="/legal-notice">Legal Notice</a>
+						<a href="/terms-of-service">Terms and Conditions</a>
+						<a href="/refund-policy">Refund Policy</a>
+					</div>
+				</div>
+			</div>
+			<div class="container footer-bottom">
+				<p>© {new Date().getFullYear()} Home Cleaning TN. All rights reserved.</p>
+			</div>
+		</footer>
+
+		<script is:inline>
+			const input = document.getElementById('site-search');
+			const cards = Array.from(document.querySelectorAll('[data-search]'));
+			const noResults = document.getElementById('no-results');
+			const searchToggle = document.getElementById('search-toggle');
+			const searchForm = document.getElementById('search-form');
+			const navToggle = document.getElementById('nav-toggle');
+			const nav = document.getElementById('main-nav');
+
+			// Cookie Banner functionality
+			const cookieBanner = document.getElementById('cookie-banner');
+			const acceptBtn = document.getElementById('cookie-accept');
+			const rejectBtn = document.getElementById('cookie-reject');
+			
+			// Check if user has already made a cookie choice
+			const cookieChoice = localStorage.getItem('cookie-consent');
+			
+			function showCookieBanner() {
+				if (cookieBanner) {
+					setTimeout(() => {
+						cookieBanner.classList.add('show');
+					}, 1000); // Show after 1 second
+				}
+			}
+			
+			function hideCookieBanner() {
+				if (cookieBanner) {
+					cookieBanner.classList.remove('show');
+				}
+			}
+			
+			function setCookieConsent(choice) {
+				localStorage.setItem('cookie-consent', choice);
+				hideCookieBanner();
+				
+				// Here you can integrate with analytics or other cookie-dependent services
+				if (choice === 'accept') {
+					console.log('User accepted all cookies');
+					// Enable analytics, marketing cookies, etc.
+				} else {
+					console.log('User rejected non-essential cookies');
+					// Only enable essential cookies
+				}
+			}
+			
+			// Show banner if no choice has been made
+			if (!cookieChoice) {
+				showCookieBanner();
+			}
+			
+			// Handle button clicks
+			if (acceptBtn) {
+				acceptBtn.addEventListener('click', () => setCookieConsent('accept'));
+			}
+			
+			if (rejectBtn) {
+				rejectBtn.addEventListener('click', () => setCookieConsent('reject'));
+			}
+
+			function normalize(value) {
+				return (value || '').toString().trim().toLowerCase();
+			}
+
+			function applyFilter(query) {
+				const q = normalize(query);
+				let visibleCount = 0;
+
+				for (const card of cards) {
+					const haystack =
+						normalize(card.getAttribute('data-search')) + ' ' + normalize(card.textContent);
+					const isMatch = q.length === 0 || haystack.includes(q);
+					card.toggleAttribute('hidden', !isMatch);
+					if (isMatch) visibleCount++;
+				}
+
+				if (noResults) {
+					const showNoResults = q.length > 0 && visibleCount === 0;
+					noResults.toggleAttribute('hidden', !showNoResults);
+				}
+			}
+
+			if (input) {
+				input.addEventListener('input', (e) => applyFilter(e.target.value));
+			}
+
+			function setSearchOpen(open) {
+				if (!searchToggle || !searchForm) return;
+				searchForm.classList.toggle('is-open', open);
+				searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+				searchToggle.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+				if (open && input) input.focus();
+			}
+
+			function setNavOpen(open) {
+				if (!navToggle || !nav) return;
+				nav.classList.toggle('is-open', open);
+				navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+				navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+			}
+
+			if (searchToggle && searchForm) {
+				searchToggle.addEventListener('click', () => {
+					const isOpen = searchForm.classList.contains('is-open');
+					setNavOpen(false);
+					setSearchOpen(!isOpen);
+				});
+			}
+
+			if (navToggle && nav) {
+				navToggle.addEventListener('click', () => {
+					const isOpen = nav.classList.contains('is-open');
+					setSearchOpen(false);
+					setNavOpen(!isOpen);
+				});
+
+				nav.addEventListener('click', (e) => {
+					const target = e.target;
+					if (target && target.tagName === 'A') setNavOpen(false);
+				});
+
+				window.addEventListener('resize', () => {
+					if (window.innerWidth > 900) setNavOpen(false);
+					if (window.innerWidth > 900) setSearchOpen(false);
+				});
+			}
+		</script>
 	</body>
 </html>
 
-<style>
+<style is:global>
+	:root {
+		--bg: #ffffff;
+		--text: #000000;
+		--muted: #1a1a1a;
+		--border: rgba(0, 0, 0, 0.1);
+		--surface: #ffffff;
+		--green: #16a34a;
+		--green-700: #15803d;
+		--green-soft: rgba(22, 163, 74, 0.1);
+		--shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+		--radius: 12px;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
 	html,
 	body {
 		margin: 0;
+		padding: 0;
+		width: 100%;
+		min-height: 100%;
+		background: var(--bg);
+		color: var(--text);
+		font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+			'Apple Color Emoji', 'Segoe UI Emoji';
+		line-height: 1.5;
+		scroll-behavior: smooth;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	.container {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 0 16px;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border-width: 0;
+	}
+</style>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		background: rgba(255, 255, 255, 0.82);
+		backdrop-filter: blur(12px);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2px;
+		padding: 0 16px;
+		flex-wrap: nowrap;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0px;
+		text-decoration: none;
+		color: var(--text);
+		font-weight: 800;
+		font-size: 18px;
+	}
+
+	.brand-logo {
+		height: 86px;
+		width: auto;
+		display: block;
+	}
+
+	.brand-name {
+		font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		font-size: 13px;
+		color: var(--text);
+		white-space: nowrap;
+		margin-left: -6px;
+	}
+
+	.nav {
+		display: flex;
+		gap: 16px;
+		align-items: center;
+	}
+
+	.nav a {
+		text-decoration: none;
+		color: var(--muted);
+		font-size: 14px;
+		font-weight: 600;
+		transition: color 0.2s ease;
+	}
+
+	.nav a:hover {
+		color: var(--green);
+	}
+
+	.search {
+		display: flex;
+		min-width: 240px;
+		max-width: 360px;
+		flex: 1;
+		justify-content: flex-end;
+	}
+
+	.search input {
+		width: 100%;
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		padding: 10px 12px;
+		font-size: 14px;
+		font-family: inherit;
+		outline: none;
+		background: white;
+		color: var(--text);
+	}
+
+	.search input:focus {
+		border-color: rgba(22, 163, 74, 0.55);
+		box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+	}
+
+	.search-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		border: 1px solid var(--border);
+		background: rgba(255, 255, 255, 0.92);
+		cursor: pointer;
+		color: var(--text);
+	}
+
+	.nav-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		border: 1px solid var(--border);
+		background: rgba(255, 255, 255, 0.92);
+		cursor: pointer;
+	}
+
+	.nav-toggle-bar {
+		display: block;
+		width: 18px;
+		height: 2px;
+		background: var(--text);
+		border-radius: 2px;
+	}
+
+	.whatsapp-float {
+		position: fixed;
+		right: 16px;
+		bottom: 16px;
+		z-index: 40;
+		width: 54px;
+		height: 54px;
+		border-radius: 999px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		background: #25d366;
+		color: #ffffff;
+		text-decoration: none;
+		box-shadow: 0 14px 30px rgba(11, 15, 20, 0.22);
+		border: 2px solid rgba(255, 255, 255, 0.95);
+		transform: translateZ(0);
+		animation: whatsappFloatPulse 2.2s ease-in-out infinite;
+	}
+
+	.whatsapp-float:hover {
+		background: #1fb958;
+	}
+
+	.whatsapp-float:active {
+		transform: translateZ(0) scale(0.98);
+	}
+
+	.whatsapp-float:focus-visible {
+		outline: 4px solid rgba(37, 211, 102, 0.35);
+		outline-offset: 3px;
+		animation: none;
+	}
+
+	.whatsapp-icon {
+		display: block;
 		width: 100%;
 		height: 100%;
+		object-fit: cover;
+		border-radius: inherit;
+		image-rendering: -webkit-optimize-contrast;
+		image-rendering: crisp-edges;
+	}
+
+	/* Cookie Consent Banner */
+	.cookie-banner {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 1000;
+		background: white;
+		border-top: 1px solid var(--border);
+		box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+		transform: translateY(100%);
+		transition: transform 0.3s ease-in-out;
+	}
+
+	.cookie-banner.show {
+		transform: translateY(0);
+	}
+
+	.cookie-banner-inner {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 24px 20px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+	}
+
+	.cookie-content {
+		flex: 1;
+		max-width: 800px;
+	}
+
+	.cookie-content h3 {
+		margin: 0 0 8px;
+		font-size: 18px;
+		font-weight: 700;
+		color: var(--text);
+	}
+
+	.cookie-content p {
+		margin: 0 0 12px;
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--muted);
+	}
+
+	.cookie-links {
+		display: flex;
+		gap: 16px;
+	}
+
+	.cookie-link {
+		font-size: 13px;
+		color: var(--green);
+		text-decoration: none;
+		font-weight: 600;
+		transition: color 0.2s ease;
+	}
+
+	.cookie-link:hover {
+		color: var(--green-700);
+		text-decoration: underline;
+	}
+
+	.cookie-actions {
+		display: flex;
+		gap: 12px;
+		flex-shrink: 0;
+	}
+
+	.cookie-btn {
+		padding: 10px 20px;
+		border-radius: 8px;
+		font-size: 14px;
+		font-weight: 600;
+		border: 1px solid transparent;
+		cursor: pointer;
+		transition: all 0.2s ease;
+		white-space: nowrap;
+	}
+
+	.cookie-btn.primary {
+		background: var(--green);
+		color: white;
+		border-color: var(--green);
+	}
+
+	.cookie-btn.primary:hover {
+		background: var(--green-700);
+		border-color: var(--green-700);
+		transform: translateY(-1px);
+	}
+
+	.cookie-btn.secondary {
+		background: white;
+		color: var(--text);
+		border-color: var(--border);
+	}
+
+	.cookie-btn.secondary:hover {
+		background: var(--green-soft);
+		border-color: var(--green);
+		color: var(--green);
+	}
+
+	.cookie-btn:focus-visible {
+		outline: 2px solid var(--green);
+		outline-offset: 2px;
+	}
+
+	@keyframes whatsappFloatPulse {
+		0%,
+		100% {
+			transform: translateZ(0) scale(1);
+		}
+		50% {
+			transform: translateZ(0) scale(1.06);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.whatsapp-float {
+			animation: none;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.header-inner {
+			justify-content: space-between;
+			padding: 0 10px;
+			gap: 6px;
+			flex-wrap: wrap;
+			position: relative;
+		}
+
+		.brand {
+			flex: 1;
+			justify-content: flex-start;
+		}
+
+		.search-toggle {
+			display: inline-flex;
+			order: 2;
+			margin: 0;
+		}
+
+		.nav-toggle {
+			display: inline-flex;
+			order: 3;
+			margin: 0;
+		}
+
+		.nav {
+			display: none;
+			width: 100%;
+			order: 4;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 6px;
+			padding: 10px;
+			border-radius: 14px;
+			border: 1px solid var(--border);
+			background: rgba(255, 255, 255, 0.96);
+			backdrop-filter: blur(12px);
+		}
+
+		.nav.is-open {
+			display: flex;
+		}
+
+		.nav a {
+			padding: 10px 12px;
+			border-radius: 12px;
+		}
+
+		.nav a:hover {
+			background: var(--green-soft);
+		}
+
+		.search {
+			display: none;
+			width: 100%;
+			max-width: 100%;
+			order: 5;
+			position: absolute;
+			left: 12px;
+			right: 12px;
+			top: calc(100% + 10px);
+			z-index: 30;
+			min-width: 0;
+		}
+
+		.search.is-open {
+			display: flex;
+		}
+
+		.search input {
+			border-radius: 14px;
+			box-shadow: var(--shadow);
+		}
+	}
+
+	.footer {
+		background: var(--green);
+		color: #ffffff;
+		padding: 60px 0 40px;
+		border-top: 1px solid var(--green-700);
+	}
+
+	.footer .brand-text,
+	.footer p,
+	.footer .footer-links a,
+	.footer .footer-bottom p,
+	.footer .footer-line,
+	.footer .footer-line a {
+		color: #ffffff;
+	}
+
+	.footer-inner {
+		display: grid;
+		grid-template-columns: 1.5fr 1fr;
+		gap: 40px;
+		margin-bottom: 60px;
+	}
+
+	.footer-contact {
+		margin-top: 14px;
+	}
+
+	.social-links {
+		margin-top: 20px;
+		display: flex;
+		gap: 12px;
+	}
+
+	.social-links a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.1);
+		color: #ffffff;
+		text-decoration: none;
+		transition: all 0.2s ease;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+	}
+
+	.social-links a:hover {
+		background: rgba(255, 255, 255, 0.2);
+		transform: translateY(-2px);
+	}
+
+	.social-links svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.footer-line {
+		margin: 8px 0 0;
+		color: rgba(255, 255, 255, 0.9);
+	}
+
+	.footer-line a {
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 700;
+	}
+
+	.footer-line a:hover {
+		text-decoration: underline;
+	}
+
+	.brand-row {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-weight: 800;
+	}
+
+	.footer-logo {
+		height: 86px;
+		width: auto;
+		display: block;
+		filter: brightness(0) invert(1);
+	}
+
+	.footer-name {
+		font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		font-size: 13px;
+		white-space: nowrap;
+		color: #ffffff;
+		margin-left: -6px;
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 26px;
+		align-items: flex-start;
+	}
+
+	.footer-col {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.footer-links a {
+		text-decoration: none;
+		font-weight: 700;
+		padding: 8px 10px;
+		border-radius: 12px;
+	}
+
+	.footer-links a:hover {
+		color: rgba(255, 255, 255, 0.8);
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.footer-bottom {
+		margin-top: 14px;
+		padding-top: 14px;
+		border-top: 1px solid rgba(255, 255, 255, 0.2);
+		color: rgba(255, 255, 255, 0.8);
+		font-size: 13px;
+	}
+
+	@media (max-width: 768px) {
+		.footer-inner {
+			grid-template-columns: 1fr;
+			text-align: center;
+			gap: 30px;
+		}
+
+		.footer-links {
+			justify-content: center;
+			align-items: center;
+		}
+
+		.cookie-banner-inner {
+			flex-direction: column;
+			text-align: center;
+			gap: 20px;
+			padding: 20px 16px;
+		}
+
+		.cookie-content {
+			max-width: 100%;
+		}
+
+		.cookie-links {
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.cookie-actions {
+			flex-direction: column;
+			width: 100%;
+			max-width: 300px;
+		}
+
+		.cookie-btn {
+			width: 100%;
+			padding: 12px 20px;
+		}
 	}
 </style>
