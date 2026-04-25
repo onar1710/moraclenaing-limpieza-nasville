@@ -27,12 +27,16 @@ const keywords =
 						</span>
 						<a
 							class="offer-cta"
-							href="https://wa.me/16159878870?text=Hi%20Mora%20Cleaning!%20I%27d%20like%20to%20claim%20the%2030%25%20off%20move-in%20%2F%20move-out%20cleaning%20offer.%20Can%20I%20get%20a%20quote%3F"
+							href="sms:+16159878870?body=Hi%20Mora%20Cleaning!%20I%27d%20like%20to%20claim%20the%2030%25%20off%20move-in%20%2F%20move-out%20cleaning%20offer.%20Can%20I%20get%20a%20quote%3F"
 							target="_blank"
 							rel="noopener noreferrer"
-							aria-label="Chat on WhatsApp about the 30% off move-in / move-out cleaning offer"
+							aria-label="Text message about the 30% off move-in / move-out cleaning offer"
 						>
-							WhatsApp
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 						</a>
 					</div>
 				</div>
@@ -310,7 +314,10 @@ const keywords =
 					</ul>
 				</div>
 
-				<form class="quote" action="#" method="post" aria-label="Request a quote form">
+				<form class="quote" action="https://formsubmit.co/cardenasyonathan130@gmail.com" method="post" enctype="multipart/form-data" aria-label="Request a quote form">
+					<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+					<input type="hidden" name="_subject" value="New Cleaning Quote Request - Mora Cleaning" />
+					<input type="hidden" name="_template" value="table" />
 					<div class="field">
 						<label for="name">Name</label>
 						<input id="name" name="name" type="text" placeholder="Your name" />
@@ -320,12 +327,42 @@ const keywords =
 						<input id="phone" name="contact" type="text" placeholder="How can we reach you?" />
 					</div>
 					<div class="field">
-						<label for="package">Package</label>
+						<label for="package">Package / Service</label>
 						<select id="package" name="package">
-							<option>Refreshing Cleaning</option>
-							<option selected>Standard Cleaning</option>
-							<option>Deep Cleaning</option>
+							<optgroup label="Cleaning Packages">
+								<option>Refreshing Cleaning</option>
+								<option selected>Standard Cleaning</option>
+								<option>Deep Cleaning</option>
+								<option>Move-in / Move-out Cleaning</option>
+							</optgroup>
+							<optgroup label="Individual Services">
+								<option>Bathroom Cleaning</option>
+								<option>Kitchen Cleaning</option>
+								<option>Room Cleaning</option>
+								<option>Dusting and Vacuuming</option>
+								<option>Mopping Floors</option>
+							</optgroup>
+							<optgroup label="Custom Request">
+								<option>Custom Combination</option>
+								<option>Not Sure - Need Recommendation</option>
+							</optgroup>
 						</select>
+					</div>
+					<div class="field">
+						<label for="photos">Photos (Optional)</label>
+						<div class="file-upload">
+							<input id="photos" name="attachment" type="file" accept="image/*" multiple />
+							<label for="photos" class="file-upload-label">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+									<polyline points="17,8 12,3 7,8"></polyline>
+									<line x1="12" y1="3" x2="12" y2="15"></line>
+								</svg>
+								<span>Click to upload photos of your space</span>
+								<small>JPG, PNG, GIF up to 10MB</small>
+							</label>
+							<div id="file-preview" class="file-preview"></div>
+						</div>
 					</div>
 					<div class="field">
 						<label for="message">Details</label>
@@ -1074,6 +1111,69 @@ const keywords =
 			resize: vertical;
 		}
 
+		.file-upload {
+			position: relative;
+		}
+
+		.file-upload input[type="file"] {
+			position: absolute;
+			opacity: 0;
+			width: 100%;
+			height: 100%;
+			cursor: pointer;
+		}
+
+		.file-upload-label {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			border: 2px dashed var(--border);
+			border-radius: var(--radius);
+			background: var(--surface);
+			cursor: pointer;
+			transition: all 0.2s ease;
+			gap: 8px;
+		}
+
+		.file-upload-label:hover {
+			border-color: var(--primary);
+			background: rgba(22, 163, 74, 0.05);
+		}
+
+		.file-upload-label svg {
+			width: 24px;
+			height: 24px;
+			color: var(--primary);
+		}
+
+		.file-upload-label span {
+			color: var(--text);
+			font-weight: 500;
+		}
+
+		.file-upload-label small {
+			color: var(--muted);
+			font-size: 12px;
+			margin-top: 4px;
+		}
+
+		.file-preview {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin-top: 10px;
+		}
+
+		.file-preview img {
+			width: 30px !important;
+			height: 30px !important;
+			object-fit: cover !important;
+			border-radius: 4px !important;
+			border: 1px solid var(--border) !important;
+		}
+
 		input:focus,
 		select:focus,
 		textarea:focus {
@@ -1233,4 +1333,105 @@ const keywords =
 			}
 		}
 	</style>
+	
+	<script>
+		// File upload preview
+		document.getElementById('photos')?.addEventListener('change', function(e) {
+			const input = e.currentTarget;
+			const preview = document.getElementById('file-preview');
+			if (!(input instanceof HTMLInputElement) || !preview) return;
+
+			const files = input.files ? Array.from(input.files) : [];
+			preview.innerHTML = '';
+			
+			for (const file of files) {
+				if (file.type.startsWith('image/')) {
+					const reader = new FileReader();
+					reader.onload = function() {
+						const img = document.createElement('img');
+						if (typeof reader.result !== 'string') return;
+						img.src = reader.result;
+						img.alt = `Preview of ${file.name}`;
+						// FORZAR TAMAÑO CON ESTILOS INLINE
+						img.style.cssText = 'width: 25px !important; height: 25px !important; object-fit: cover !important; border-radius: 3px !important; border: 1px solid #ddd !important;';
+						preview.appendChild(img);
+					};
+					reader.readAsDataURL(file);
+				}
+			}
+		});
+
+		// Form submission
+		document.querySelector('.quote')?.addEventListener('submit', async function(e) {
+			e.preventDefault();
+
+			const form = e.currentTarget;
+			if (!(form instanceof HTMLFormElement)) return;
+			
+			const submitBtn = form.querySelector('button[type="submit"]');
+			if (!(submitBtn instanceof HTMLButtonElement)) return;
+
+			const originalText = submitBtn.textContent || '';
+			
+			// Mostrar loading
+			submitBtn.textContent = 'Sending...';
+			submitBtn.disabled = true;
+			
+			try {
+				const formData = new FormData(form);
+				const contact = formData.get('contact');
+				if (typeof contact === 'string' && contact.includes('@')) {
+					formData.set('_replyto', contact.trim());
+				}
+				const name = formData.get('name');
+				if (typeof name === 'string' && name.trim()) {
+					formData.set('_subject', `New Cleaning Quote Request - ${name.trim()}`);
+				}
+				
+				const response = await fetch('https://formsubmit.co/ajax/cardenasyonathan130@gmail.com', {
+					method: 'POST',
+					headers: {
+						Accept: 'application/json'
+					},
+					body: formData
+				});
+				
+				const rawBody = await response.text();
+				let result;
+				try {
+					result = JSON.parse(rawBody);
+				} catch (parseError) {
+					result = { message: rawBody };
+				}
+				
+				const isSuccess = response.ok && (result?.success === true || result?.success === 'true');
+				if (isSuccess) {
+					// Success message
+					form.innerHTML = `
+						<div style="text-align: center; padding: 40px;">
+							<h3 style="color: #16a34a; margin-bottom: 16px;">✅ Message Sent Successfully!</h3>
+							<p style="color: #666; margin-bottom: 24px;">${result?.message || 'Thank you! Your message has been sent.'}</p>
+							<p style="color: #666; margin-bottom: 24px; font-size: 14px;">
+								<strong>Your message has been sent to:</strong><br>
+								cardenasyonathan130@gmail.com<br><br>
+								We will contact you soon!
+							</p>
+							<button class="btn primary" onclick="location.reload()">Send Another Message</button>
+						</div>
+					`;
+				} else {
+					// Error message
+					alert(result?.message || 'Error sending message. Please try again.');
+				}
+			} catch (error) {
+				console.error('Form error:', error);
+				alert('Error sending message. Please call us directly at (615) 987-8870.');
+			} finally {
+				if (!form.innerHTML.includes('Message Sent Successfully')) {
+					submitBtn.textContent = originalText;
+					submitBtn.disabled = false;
+				}
+			}
+		});
+	</script>
 </Layout>

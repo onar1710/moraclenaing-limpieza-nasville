@@ -31,7 +31,10 @@ const description =
 					<p>Please share a few details about your home so we can provide an accurate cleaning quote.</p>
 				</div>
 
-				<form class="quote" action="#" method="post" aria-label="Request a quote form">
+				<form class="quote" action="https://formsubmit.co/cardenasyonathan130@gmail.com" method="post" enctype="multipart/form-data" aria-label="Request a quote form">
+					<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+					<input type="hidden" name="_subject" value="New Cleaning Quote Request - Mora Cleaning" />
+					<input type="hidden" name="_template" value="table" />
 					<div class="field">
 						<label for="name">Name</label>
 						<input id="name" name="name" type="text" placeholder="Your name" />
@@ -43,10 +46,40 @@ const description =
 					<div class="field">
 						<label for="package">Cleaning Package</label>
 						<select id="package" name="package">
-							<option>Refreshing Cleaning</option>
-							<option selected>Standard Cleaning</option>
-							<option>Deep Cleaning</option>
+							<optgroup label="Cleaning Packages">
+								<option>Refreshing Cleaning</option>
+								<option selected>Standard Cleaning</option>
+								<option>Deep Cleaning</option>
+								<option>Move-in / Move-out Cleaning</option>
+							</optgroup>
+							<optgroup label="Individual Services">
+								<option>Bathroom Cleaning</option>
+								<option>Kitchen Cleaning</option>
+								<option>Room Cleaning</option>
+								<option>Dusting and Vacuuming</option>
+								<option>Mopping Floors</option>
+							</optgroup>
+							<optgroup label="Custom Request">
+								<option>Custom Combination</option>
+								<option>Not Sure - Need Recommendation</option>
+							</optgroup>
 						</select>
+					</div>
+					<div class="field">
+						<label for="photos">Photos (Optional)</label>
+						<div class="file-upload">
+							<input id="photos" name="attachment" type="file" accept="image/*" multiple />
+							<label for="photos" class="file-upload-label">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+									<polyline points="17,8 12,3 7,8"></polyline>
+									<line x1="12" y1="3" x2="12" y2="15"></line>
+								</svg>
+								<span>Click to upload photos of your space</span>
+								<small>JPG, PNG, GIF up to 10MB</small>
+							</label>
+							<div id="file-preview" class="file-preview"></div>
+						</div>
 					</div>
 					<div class="field">
 						<label for="details">Home Details</label>
@@ -331,6 +364,69 @@ const description =
 	textarea {
 		resize: vertical;
 		min-height: 100px;
+	}
+
+	.file-upload {
+		position: relative;
+	}
+
+	.file-upload input[type="file"] {
+		position: absolute;
+		opacity: 0;
+		width: 100%;
+		height: 100%;
+		cursor: pointer;
+	}
+
+	.file-upload-label {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 20px;
+		border: 2px dashed var(--border);
+		border-radius: 14px;
+		background: white;
+		cursor: pointer;
+		transition: all 0.2s ease;
+		gap: 8px;
+	}
+
+	.file-upload-label:hover {
+		border-color: var(--green);
+		background: rgba(22, 163, 74, 0.05);
+	}
+
+	.file-upload-label svg {
+		width: 24px;
+		height: 24px;
+		color: var(--green);
+	}
+
+	.file-upload-label span {
+		color: var(--text);
+		font-weight: 500;
+	}
+
+	.file-upload-label small {
+		color: var(--muted);
+		font-size: 12px;
+		margin-top: 4px;
+	}
+
+	.file-preview {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 10px;
+	}
+
+	.file-preview img {
+		width: 25px !important;
+		height: 25px !important;
+		object-fit: cover !important;
+		border-radius: 3px !important;
+		border: 1px solid #ddd !important;
 	}
 
 	input:focus,
@@ -754,4 +850,112 @@ const description =
 			font-size: 14px;
 		}
 	}
-</style>
+	</style>
+	
+	<script>
+		// File upload preview - esperar a que el DOM esté listo
+		document.addEventListener('DOMContentLoaded', function() {
+			const photoInput = document.getElementById('photos');
+			const preview = document.getElementById('file-preview');
+			
+			if (photoInput instanceof HTMLInputElement && preview) {
+				photoInput.addEventListener('change', function() {
+					const files = photoInput.files ? Array.from(photoInput.files) : [];
+					preview.innerHTML = '';
+					
+					for (const file of files) {
+						if (file.type.startsWith('image/')) {
+							const reader = new FileReader();
+							reader.onload = function() {
+								const img = document.createElement('img');
+								if (typeof reader.result !== 'string') return;
+								img.src = reader.result;
+								img.alt = `Preview of ${file.name}`;
+								// FORZAR TAMAÑO CON ESTILOS INLINE
+								img.style.cssText = 'width: 25px !important; height: 25px !important; object-fit: cover !important; border-radius: 3px !important; border: 1px solid #ddd !important;';
+								preview.appendChild(img);
+							};
+							reader.readAsDataURL(file);
+						}
+					}
+				});
+			}
+
+			// Form submission
+			const contactForm = document.querySelector('.quote');
+			if (contactForm) {
+				contactForm.addEventListener('submit', async function(e) {
+					e.preventDefault();
+
+					const form = e.currentTarget;
+					if (!(form instanceof HTMLFormElement)) return;
+					
+					const submitBtn = form.querySelector('button[type="submit"]');
+					if (!(submitBtn instanceof HTMLButtonElement)) return;
+
+					const originalText = submitBtn.textContent || '';
+					
+					// Mostrar loading
+					submitBtn.textContent = 'Sending...';
+					submitBtn.disabled = true;
+					
+					try {
+						const formData = new FormData(form);
+						const contact = formData.get('contact');
+						if (typeof contact === 'string' && contact.includes('@')) {
+							formData.set('_replyto', contact.trim());
+						}
+						const name = formData.get('name');
+						if (typeof name === 'string' && name.trim()) {
+							formData.set('_subject', `New Cleaning Quote Request - ${name.trim()}`);
+						}
+						
+						const response = await fetch('https://formsubmit.co/ajax/cardenasyonathan130@gmail.com', {
+							method: 'POST',
+							headers: {
+								Accept: 'application/json'
+							},
+							body: formData
+						});
+						
+						const rawBody = await response.text();
+						let result;
+						try {
+							result = JSON.parse(rawBody);
+						} catch (parseError) {
+							result = { message: rawBody };
+						}
+						
+						const isSuccess = response.ok && (result?.success === true || result?.success === 'true');
+						if (isSuccess) {
+							// Success message
+							form.innerHTML = `
+								<div style="text-align: center; padding: 40px;">
+									<h3 style="color: #16a34a; margin-bottom: 16px;">✅ Message Sent Successfully!</h3>
+									<p style="color: #666; margin-bottom: 24px;">${result?.message || 'Thank you! Your message has been sent.'}</p>
+									<p style="color: #666; margin-bottom: 24px; font-size: 14px;">
+										<strong>Your message has been sent to:</strong><br>
+										cardenasyonathan130@gmail.com<br><br>
+										We will contact you soon!
+									</p>
+									<button class="btn primary" onclick="location.reload()">Send Another Message</button>
+								</div>
+							`;
+						} else {
+							// Error message
+							alert(result?.message || 'Error sending message. Please try again.');
+						}
+					} catch (error) {
+						console.error('Form error:', error);
+						alert('Error sending message. Please call us directly at (615) 987-8870.');
+					} finally {
+						if (!form.innerHTML.includes('Message Sent Successfully')) {
+							submitBtn.textContent = originalText;
+							submitBtn.disabled = false;
+						}
+					}
+				});
+			}
+		});
+	</script>
+</Layout>

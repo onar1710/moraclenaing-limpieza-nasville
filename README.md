@@ -7,7 +7,7 @@ Professional home cleaning service website for Tennessee residents.
 ## 🚀 Auto-Deployment Setup
 
 This project is configured for automatic deployment with Vercel:
-- ✅ Connected to GitHub repository
+- ✅ **GitHub Repository:** https://github.com/onar1710/moraclenaing-limpieza-nasville
 - ✅ Auto-build on every push
 - ✅ Ready for Vercel deployment
 
@@ -111,3 +111,7 @@ All commands are run from the root of the project, from a terminal:
 - ✅ SEO Optimized
 - ✅ Accessibility Features
 - ✅ Fast Loading Performance
+
+---
+
+**Created by [Omar Fuentes](https://omarfuentes.com) - Web Designer**

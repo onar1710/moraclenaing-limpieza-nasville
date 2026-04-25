@@ -5,8 +5,8 @@ const title = 'Services | Home Cleaning TN';
 const description =
 	'House cleaning services in Tennessee (TN), United States. General home cleaning, kitchen and bathroom cleaning, dusting, vacuuming, mopping, move-in/move-out, and deep cleaning.';
 
-const whatsappBase = 'https://wa.me/16159878870?text=';
-const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
+const smsBase = 'sms:+16159878870?body=';
+const smsMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 ---
 
 <Layout title={title} description={description}>
@@ -17,7 +17,7 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 					<h1>Services</h1>
 					<p class="hero-lead">
 						Professional residential cleaning services in Tennessee (TN). Choose a service and message
-						us on WhatsApp to get availability and pricing.
+						us on Text message to get availability and pricing.
 					</p>
 				</div>
 			</div>
@@ -39,17 +39,21 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 							<div class="service-cta">
 								<a class="btn info" href="/services/kitchen-cleaning">Information</a>
 							<a
-								class="btn whatsapp"
+								class="btn sms"
 								href={
-									whatsappBase +
+									smsBase +
 									encodeURIComponent(
-										`${whatsappMessagePrefix}kitchen cleaning. Could you share availability and a quote?`
+										`${smsMessagePrefix}kitchen cleaning. Could you share availability and a quote?`
 									)
 								}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								WhatsApp
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 							</a>
 							</div>
 						</div>
@@ -68,17 +72,21 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 							<div class="service-cta">
 								<a class="btn info" href="/services/bathroom-cleaning">Information</a>
 								<a
-									class="btn whatsapp"
+									class="btn sms"
 									href={
-										whatsappBase +
+										smsBase +
 										encodeURIComponent(
-											`${whatsappMessagePrefix}bathroom cleaning. Could you share availability and a quote?`
+											`${smsMessagePrefix}bathroom cleaning. Could you share availability and a quote?`
 										)
 									}
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									WhatsApp
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 								</a>
 							</div>
 						</div>
@@ -97,17 +105,21 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 							<div class="service-cta">
 								<a class="btn info" href="/services/dusting-and-vacuuming">Information</a>
 							<a
-								class="btn whatsapp"
+								class="btn sms"
 								href={
-									whatsappBase +
+									smsBase +
 									encodeURIComponent(
-										`${whatsappMessagePrefix}dusting and vacuuming. Could you share availability and a quote?`
+										`${smsMessagePrefix}dusting and vacuuming. Could you share availability and a quote?`
 									)
 								}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								WhatsApp
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 							</a>
 							</div>
 						</div>
@@ -126,17 +138,21 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 							<div class="service-cta">
 								<a class="btn info" href="/services/mopping-floors">Information</a>
 							<a
-								class="btn whatsapp"
+								class="btn sms"
 								href={
-									whatsappBase +
+									smsBase +
 									encodeURIComponent(
-										`${whatsappMessagePrefix}mopping floors. Could you share availability and a quote?`
+										`${smsMessagePrefix}mopping floors. Could you share availability and a quote?`
 									)
 								}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								WhatsApp
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 							</a>
 							</div>
 						</div>
@@ -155,17 +171,21 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 							<div class="service-cta">
 								<a class="btn info" href="/services/move-in-move-out-cleaning">Information</a>
 							<a
-								class="btn whatsapp"
+								class="btn sms"
 								href={
-									whatsappBase +
+									smsBase +
 									encodeURIComponent(
-										`${whatsappMessagePrefix}move-in / move-out cleaning. Could you share availability and a quote?`
+										`${smsMessagePrefix}move-in / move-out cleaning. Could you share availability and a quote?`
 									)
 								}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								WhatsApp
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 							</a>
 							</div>
 						</div>
@@ -184,17 +204,21 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 							<div class="service-cta">
 								<a class="btn info" href="/services/deep-cleaning">Information</a>
 							<a
-								class="btn whatsapp"
+								class="btn sms"
 								href={
-									whatsappBase +
+									smsBase +
 									encodeURIComponent(
-										`${whatsappMessagePrefix}deep cleaning services. Could you share availability and a quote?`
+										`${smsMessagePrefix}deep cleaning services. Could you share availability and a quote?`
 									)
 								}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								WhatsApp
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 							</a>
 							</div>
 						</div>
@@ -213,17 +237,21 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 							<div class="service-cta">
 								<a class="btn info" href="/services/room-cleaning">Information</a>
 							<a
-								class="btn whatsapp"
+								class="btn sms"
 								href={
-									whatsappBase +
+									smsBase +
 									encodeURIComponent(
-										`${whatsappMessagePrefix}room cleaning. Could you share availability and a quote?`
+										`${smsMessagePrefix}room cleaning. Could you share availability and a quote?`
 									)
 								}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								WhatsApp
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px;">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+								<polyline points="22,6 12,13 2,6"></polyline>
+							</svg>
+							Text message
 							</a>
 							</div>
 						</div>
@@ -325,12 +353,12 @@ const whatsappMessagePrefix = "Hi Mora Cleaning! I'm interested in ";
 		border: 1px solid transparent;
 	}
 
-	.btn.whatsapp {
+	.btn.sms {
 		background: #16a34a;
 		color: #ffffff;
 	}
 
-	.btn.whatsapp:hover {
+	.btn.sms:hover {
 		background: #15803d;
 	}
 

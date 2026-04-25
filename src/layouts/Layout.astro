@@ -134,14 +134,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</div>
 
 		<a
-			class="whatsapp-float"
-			href="https://wa.me/16159878870?text=Hi%20Mora%20Cleaning!%20I%27m%20interested%20in%20your%20cleaning%20services.%20Could%20you%20please%20share%20availability%20and%20pricing%3F"
+			class="sms-float"
+			href="sms:+16159878870?body=Hi%20Mora%20Cleaning!%20I%27m%20interested%20in%20your%20cleaning%20services.%20Could%20you%20please%20share%20availability%20and%20pricing%3F"
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label="Chat on WhatsApp to request cleaning information"
+			aria-label="Text message to request cleaning information"
 		>
-			<img class="whatsapp-icon" src="/whatsapp.png" alt="" width="26" height="26" />
-			<span class="sr-only">WhatsApp</span>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+				<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+				<polyline points="22,6 12,13 2,6"></polyline>
+			</svg>
+			<span class="sr-only">Text message</span>
 		</a>
 
 		<footer class="footer">
@@ -508,6 +511,39 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		border-radius: 2px;
 	}
 
+	.sms-float {
+		position: fixed;
+		right: 16px;
+		bottom: 16px;
+		width: 56px;
+		height: 56px;
+		background: #fbbf24;
+		color: white;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		box-shadow: 0 14px 30px rgba(11, 15, 20, 0.22);
+		border: 2px solid rgba(255, 255, 255, 0.95);
+		transform: translateZ(0);
+		animation: smsFloatPulse 2.2s ease-in-out infinite;
+	}
+
+	.sms-float:hover {
+		background: #f59e0b;
+	}
+
+	.sms-float:active {
+		transform: translateZ(0) scale(0.98);
+	}
+
+	.sms-float:focus-visible {
+		outline: 4px solid rgba(251, 191, 36, 0.35);
+		outline-offset: 3px;
+		animation: none;
+	}
+
 	.whatsapp-float {
 		position: fixed;
 		right: 16px;
@@ -674,8 +710,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		}
 	}
 
+	@keyframes smsFloatPulse {
+		0%,
+		100% {
+			transform: translateZ(0) scale(1);
+		}
+		50% {
+			transform: translateZ(0) scale(1.05);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.whatsapp-float {
+			animation: none;
+		}
+		.sms-float {
 			animation: none;
 		}
 	}
